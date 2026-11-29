@@ -24,9 +24,10 @@ const UA =
 
 function marketOf(code: string): string {
   if (!/^\d{6}$/.test(code)) throw new Error('代码需为 6 位数字')
-  if (code[0] === '6') return 'sh'
+  // 9 开头是沪 B（900xxx），与 /api/stock 的 resolveMarket 保持一致；北交所才是 4/8 开头。
+  if (code[0] === '6' || code[0] === '9') return 'sh'
   if (code[0] === '0' || code[0] === '3') return 'sz'
-  if (['4', '8', '9'].includes(code[0])) return 'bj'
+  if (code[0] === '4' || code[0] === '8') return 'bj'
   throw new Error('无法识别市场')
 }
 
@@ -79,10 +80,10 @@ async function fromTencent(prefix: string, code: string, n: number): Promise<Bar
 export const GET: APIRoute = async ({ url }) => {
   const code = url.searchParams.get('code') || ''
   const n = Math.min(1000, Math.max(30, Number(url.searchParams.get('n')) || 250))
-  const json = (obj: unknown, status = 200) =>
+  const json = (obj: unknown, status = 200, cache = 'public, max-age=300') =>
     new Response(JSON.stringify(obj), {
       status,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': cache }
     })
   try {
     const prefix = marketOf(code)
@@ -96,6 +97,11 @@ export const GET: APIRoute = async ({ url }) => {
     }
     return json({ code, n, source, bars, count: bars.length })
   } catch (e: any) {
-    return json({ code, n, source: 'none', bars: [], count: 0, error: String(e?.message || e) })
+    // 上游失败不能当成功缓存 5 分钟：502 + no-store，前端据此提示并保留 250 日降级。
+    return json(
+      { code, n, source: 'none', bars: [], count: 0, error: String(e?.message || e) },
+      502,
+      'no-store'
+    )
   }
 }

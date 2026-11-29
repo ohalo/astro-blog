@@ -41,6 +41,7 @@ const {
 const {
   description,
   heroImage,
+  image,
   publishDate,
   title,
   updatedDate,
@@ -50,11 +51,14 @@ const {
   difficulty
 } = data
 
-const socialImage = heroImage
-  ? typeof heroImage.src === 'string'
-    ? heroImage.src
-    : heroImage.src.src
-  : config.socialCard
+// frontmatter 的 image（public 绝对路径）优先，兼容既有 heroImage，最后才退回默认社交卡。
+const socialImage = image
+  ? image
+  : heroImage
+    ? typeof heroImage.src === 'string'
+      ? heroImage.src
+      : heroImage.src.src
+    : config.socialCard
 const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString()
 
 const dateLabel = (value: Date | string) => {

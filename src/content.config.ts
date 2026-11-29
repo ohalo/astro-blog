@@ -33,6 +33,9 @@ const blog = defineCollection({
           color: z.string().optional()
         })
         .optional(),
+      // 文章可选封面：public 下的绝对路径（如 /images/{slug}/fig01.png），
+      // 供社交分享卡与 JSON-LD 使用；历史文章已有 30+ 篇写了该字段，此前被 schema 静默丢弃。
+      image: z.string().optional(),
       tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
       language: z.string().optional(),
       draft: z.boolean().default(false),

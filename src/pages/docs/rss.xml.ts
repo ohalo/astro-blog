@@ -3,7 +3,9 @@ import { getImage } from 'astro:assets'
 import type { CollectionEntry } from 'astro:content'
 import rss from '@astrojs/rss'
 import type { Root } from 'mdast'
+import rehypeKatex from 'rehype-katex'
 import rehypeStringify from 'rehype-stringify'
+import remarkMath from 'remark-math'
 import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
@@ -45,8 +47,11 @@ const renderContent = async (post: CollectionEntry<'docs'>, site: URL) => {
 
   const file = await unified()
     .use(remarkParse)
+    .use(remarkMath)
     .use(remarkReplaceImageLink)
     .use(remarkRehype)
+    // RSS 阅读器不加载站点 KaTeX CSS，用 MathML 输出，避免正文残留裸 $...$
+    .use(rehypeKatex, { output: 'mathml' })
     .use(rehypeStringify)
     .process(post.body)
 

@@ -199,11 +199,17 @@ const { initialCode = '600519' } = Astro.props
   let payload: Payload | null = null
   let chart: echarts.ECharts | null = null
   let minuteCache: { key: string; at: number; data: MinuteResp } | null = null
+  // 深度历史加载失败时保留 250 日数据，但必须显式提示，不能静默降级。
+  let deepWarn = ''
 
   const $ = (id: string) => document.getElementById(id)!
   async function fetchJSON(url: string): Promise<any> {
     const r = await fetch(url, { signal: AbortSignal.timeout(8000) })
-    if (!r.ok) throw new Error(String(r.status))
+    if (!r.ok) {
+      let detail = ''
+      try { detail = (await r.json())?.error || '' } catch {}
+      throw new Error(detail ? `${r.status} ${detail}` : String(r.status))
+    }
     return r.json()
   }
 
@@ -389,11 +395,12 @@ const { initialCode = '600519' } = Astro.props
     chart.setOption(candleOption(k), true)
     $('h-badge').textContent = '未复权'; $('h-badge').className = 'qd-badge'
     $('h-badge').classList.add('real')
-    $('fn-r').textContent = `${k.length} 根 · 滚轮缩放/拖拽平移`
+    $('fn-r').textContent = `${k.length} 根 · 滚轮缩放/拖拽平移${deepWarn ? ` · ${deepWarn}` : ''}`
   }
 
   async function select(code: string) {
     state.code = code
+    deepWarn = ''
     $('fn-r').textContent = ''; $('fn-l').textContent = ''
     $('h-price').textContent = '--'; $('h-chg').textContent = ''
     $('h-badge').textContent = '实时'; $('h-badge').className = 'qd-badge real'
@@ -432,18 +439,23 @@ const { initialCode = '600519' } = Astro.props
     if (deepLoading || !payload) return
     if (deepLoaded && deepCode === payload.code) return
     deepLoading = true
+    deepWarn = ''
     const code = payload.code
     $('fn-r').innerHTML = `<span class="warn">正在加载更长历史…</span>`
     try {
       const j = await fetchJSON(`/api/stock-kline?code=${code}&n=${DEEP_N}`)
       const bars: Bar[] = (j.bars || []).filter((b: Bar) => Number.isFinite(b.c) && b.c > 0)
-      if (bars.length > payload.kline.length) {
+      if (j.error || bars.length === 0) {
+        deepWarn = `⚠ 更长历史不可用：${j.error ? String(j.error) : '上游无数据'}（当前仅 250 日）`
+      } else if (bars.length > payload.kline.length) {
         payload = { ...payload, kline: bars }
         deepLoaded = true
         deepCode = code
+      } else {
+        deepWarn = '⚠ 上游未返回更长历史（当前仅 250 日）'
       }
     } catch (e: any) {
-      $('fn-r').innerHTML = `<span class="warn">⚠ 更长历史加载失败：${e?.message || '请稍后重试'}</span>`
+      deepWarn = `⚠ 更长历史加载失败：${e?.message || '请稍后重试'}（当前仅 250 日）`
     } finally {
       deepLoading = false
     }
@@ -464,6 +476,7 @@ const { initialCode = '600519' } = Astro.props
     document.querySelectorAll('#seg-range button').forEach((x) => x.classList.toggle('on', x === b))
     // 需要更长历史时按需拉取（默认 250 根 → 3年/全部 拉 1000 根）
     if (r === 0 || r > 250) await ensureDeepHistory()
+    else deepWarn = ''
     render()
   })
   $('ma-chips').addEventListener('click', (e) => {
