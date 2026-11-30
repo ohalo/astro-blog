@@ -2,11 +2,15 @@
 import { Button, Collapse, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
+import Sponsorship from '@/components/projects/Sponsorship.astro'
+import alipayQR from '@/assets/alipay-qrcode.jpg'
+import wechatQR from '@/assets/wechat-qrcode.jpg'
 
 const headings = [
   { depth: 2, slug: 'programs', text: '开源项目' },
   { depth: 2, slug: 'learnings', text: '学习项目' },
-  { depth: 2, slug: 'others', text: '其他' }
+  { depth: 2, slug: 'others', text: '其他' },
+  { depth: 2, slug: 'sponsorship', text: '赞助' }
 ]
 ---
 
@@ -73,6 +77,16 @@ const headings = [
         description: '我的 GitHub 主页',
         links: [{ type: 'github', href: 'https://github.com/ohalo' }]
       }
+    ]}
+  />
+
+  <h2 id='sponsorship'>赞助</h2>
+  <p>如果这些文章或工具帮到了你，可以扫码请我喝杯咖啡；二维码仅在本页展示，数据不经第三方。</p>
+  <Sponsorship
+    class='my-4'
+    methods={[
+      { name: '微信支付', icon: 'wechat-pay', image: wechatQR },
+      { name: '支付宝', icon: 'alipay', image: alipayQR }
     ]}
   />
 </PageLayout>

@@ -20,8 +20,10 @@ const imagesGlob = import.meta.glob<{ default: ImageMetadata }>(
 )
 
 const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
-  // Replace image links with the correct path
-  function remarkReplaceImageLink() {
+  // RSS 阅读器没有站点 base：正文里的图片与站内链接都要补成绝对 URL。
+  function remarkAbsolutizeUrls() {
+    const absolute = (url: string) =>
+      url.startsWith('/') && !url.startsWith('//') ? `${site}${url.replace(/^\//, '')}` : url
     /**
      * @param {Root} tree
      */
@@ -29,7 +31,7 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
       const promises: Promise<void>[] = []
       visit(tree, 'image', (node) => {
         if (node.url.startsWith('/images')) {
-          node.url = `${site}${node.url.replace('/', '')}`
+          node.url = absolute(node.url)
         } else {
           const imagePathPrefix = `/src/content/blog/${post.id}/${node.url.replace('./', '')}`
           const promise = imagesGlob[imagePathPrefix]?.().then(async (res) => {
@@ -41,6 +43,9 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
           if (promise) promises.push(promise)
         }
       })
+      visit(tree, 'link', (node) => {
+        node.url = absolute(node.url)
+      })
       await Promise.all(promises)
     }
   }
@@ -48,7 +53,7 @@ const renderContent = async (post: CollectionEntry<'blog'>, site: URL) => {
   const file = await unified()
     .use(remarkParse)
     .use(remarkMath)
-    .use(remarkReplaceImageLink)
+    .use(remarkAbsolutizeUrls)
     .use(remarkRehype)
     // RSS 阅读器不加载站点 KaTeX CSS，用 MathML 输出，避免正文残留裸 $...$
     .use(rehypeKatex, { output: 'mathml' })
