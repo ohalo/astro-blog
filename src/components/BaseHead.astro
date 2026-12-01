@@ -55,8 +55,7 @@ const jsonLd = JSON.stringify(
 <meta content='IE=edge' http-equiv='X-UA-Compatible' />
 <title>{siteTitle}</title>
 
-{/* KaTeX CSS for math rendering */}
-<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css' />
+{/* KaTeX CSS 由 BlogPost.astro 本地 import 并按需打包，不再全局引 CDN 副本 */}
 
 {/* Icons / Favicon */}
 <link rel='icon' type={config.favicon.type} href={config.favicon.href} />

@@ -7,7 +7,9 @@
   - 文章页 URL 返回 308 尾斜杠重定向，必须跟随；
   - CDN 缓存顽固，?cb= 时间戳可能被忽略，必须用 no-cache 强制回源；
   - 强制回源首轮拿到 MISS 后，后续轮次 HIT 属正常，判定条件是
-    「新 last-modified + 专栏页含两篇链接 + 两文章页 200」且连续两轮通过。
+    「新 last-modified + 专栏页含两篇链接 + 两文章页 200」且连续两轮通过；
+  - 本机 urllib 偶发 timeout / ConnectionReset（11-19、11-22、11-25 均出现过），
+    网络层异常必须重试并记为「本轮失败」，绝不能让整个轮询崩掉。
 
 用法：
   python3 scripts/quant_deploy_check.py <slug1> <slug2> [--timeout 600] [--interval 30]
@@ -19,17 +21,32 @@ import urllib.error
 
 BASE = "https://blog.halo26812.eu.org"
 NO_CACHE = {"Cache-Control": "no-cache", "Pragma": "no-cache"}
+NETWORK_RETRIES = 2  # 额外重试次数（共 3 次请求）
+BACKOFF_SECONDS = (2, 4)
 
 
 def fetch(url, follow=True):
+    """HTTP 错误按状态码返回；网络层异常退避重试后返回 None，不抛异常。"""
     req = urllib.request.Request(url, headers=NO_CACHE)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = r.read()
-            return r.status, r.headers, data
-    except urllib.error.HTTPError as e:
-        # HTTPError 也带 headers（含 Location 重定向信息）
-        return e.code, e.headers, b""
+    for attempt in range(NETWORK_RETRIES + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read()
+                return r.status, r.headers, data
+        except urllib.error.HTTPError as e:
+            # HTTPError 也带 headers（含 Location 重定向信息）
+            return e.code, e.headers, b""
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            # HTTPError 是 URLError 子类，已被上面的分支先接住；这里只剩真正的网络故障。
+            if attempt < NETWORK_RETRIES:
+                wait = BACKOFF_SECONDS[attempt]
+                print(f"  [net] {url} {type(e).__name__}，{wait}s 后重试 "
+                      f"({attempt + 1}/{NETWORK_RETRIES})", flush=True)
+                time.sleep(wait)
+                continue
+            print(f"  [net] {url} 连续 {NETWORK_RETRIES + 1} 次网络失败："
+                  f"{type(e).__name__}: {e}；本轮记为失败", flush=True)
+            return None, None, b""
 
 
 def check_once(slugs):
@@ -40,19 +57,22 @@ def check_once(slugs):
     # 站点 trailingSlash: 'never'，专栏页内嵌 JSON 的链接形如 "/blog/{slug}"（无尾斜杠）。
     # 旧版查 "/blog/{slug}/" 永远命中 0 次，导致校验假失败空耗 600s。
     links_ok = all(f'"/blog/{s}"' in qc_text for s in slugs)
-    lm = headers.get("Last-Modified", "")
+    lm = headers.get("Last-Modified", "") if headers else ""
 
     # 文章页（跟随 308 重定向）
-    art_ok = []
+    art_status = []
     for s in slugs:
         st, _, _ = fetch(f"{BASE}/blog/{s}/")
-        art_ok.append(st == 200)
+        art_status.append(st)
+    art_ok = [st == 200 for st in art_status]
+    net_fail = sum(st is None for st in [status] + art_status)
 
     return {
         "qc_status": status,
         "links_ok": links_ok,
         "last_modified": lm,
         "art_status": art_ok,
+        "net_fail": net_fail,
         "all_ok": qc_ok and links_ok and all(art_ok),
     }
 
@@ -89,7 +109,7 @@ def main():
         r = check_once(slugs)
         elapsed = int(time.time() - start)
         print(f"  [t+{elapsed}s] 专栏 {r['qc_status']} 链接{'✓' if r['links_ok'] else '✗'} "
-              f"文章 {r['art_status']} LM={r['last_modified']}")
+              f"文章 {r['art_status']} LM={r['last_modified']} 网络失败 {r['net_fail']}")
         if r["all_ok"]:
             # 连续两轮通过（容忍首轮 HIT 旧构建）
             if r["last_modified"] and r["last_modified"] != last_lm:
