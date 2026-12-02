@@ -20,9 +20,9 @@
   "dependencies": {
     "@astrojs/check": "0.9.8",
     "@astrojs/compiler-rs": "^0.1.8",
-    "@astrojs/rss": "4.0.18",
+    "@astrojs/rss": "4.0.20",
     "@astrojs/vercel": "10.0.4",
-    "@waline/client": "^3.13.0",
+    "@waline/client": "^3.16.3",
     "astro": "6.1.8",
     "astro-pure": "1.4.6",
     "echarts": "^6.1.0",
