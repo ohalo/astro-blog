@@ -1,0 +1,230 @@
+{
+  "exp1_phi_scan": [
+    {
+      "bw_auto": 1.8675,
+      "bw_fixed": 4.0,
+      "bw_iid": 0.0,
+      "bw_prewhite": 1.0391666666666666,
+      "lrv_ratio_auto": 1.016379720252317,
+      "lrv_ratio_prewhite": 1.0091231132907181,
+      "phi_u": 0.0,
+      "size_auto": 0.04083333333333333,
+      "size_fixed": 0.041666666666666664,
+      "size_iid": 0.045,
+      "size_prewhite": 0.043333333333333335,
+      "true_lrv_ratio": 1.0
+    },
+    {
+      "bw_auto": 4.321666666666666,
+      "bw_fixed": 4.0,
+      "bw_iid": 0.0,
+      "bw_prewhite": 1.1408333333333334,
+      "lrv_ratio_auto": 1.2816409081238958,
+      "lrv_ratio_prewhite": 1.3587914705299222,
+      "phi_u": 0.3,
+      "size_auto": 0.043333333333333335,
+      "size_fixed": 0.043333333333333335,
+      "size_iid": 0.08416666666666667,
+      "size_prewhite": 0.041666666666666664,
+      "true_lrv_ratio": 1.352941176470588
+    },
+    {
+      "bw_auto": 6.530833333333334,
+      "bw_fixed": 4.0,
+      "bw_iid": 0.0,
+      "bw_prewhite": 1.3783333333333334,
+      "lrv_ratio_auto": 1.663633593340773,
+      "lrv_ratio_prewhite": 1.8419498948251445,
+      "phi_u": 0.6,
+      "size_auto": 0.05,
+      "size_fixed": 0.0575,
+      "size_iid": 0.13916666666666666,
+      "size_prewhite": 0.0375,
+      "true_lrv_ratio": 1.8571428571428574
+    },
+    {
+      "bw_auto": 8.1175,
+      "bw_fixed": 4.0,
+      "bw_iid": 0.0,
+      "bw_prewhite": 1.49,
+      "lrv_ratio_auto": 2.058213440076722,
+      "lrv_ratio_prewhite": 2.302782332834184,
+      "phi_u": 0.8,
+      "size_auto": 0.04416666666666667,
+      "size_fixed": 0.06666666666666667,
+      "size_iid": 0.2025,
+      "size_prewhite": 0.03666666666666667,
+      "true_lrv_ratio": 2.3333333333333335
+    },
+    {
+      "bw_auto": 8.945,
+      "bw_fixed": 4.0,
+      "bw_iid": 0.0,
+      "bw_prewhite": 1.6575,
+      "lrv_ratio_auto": 2.2603029951151914,
+      "lrv_ratio_prewhite": 2.573317765314807,
+      "phi_u": 0.9,
+      "size_auto": 0.043333333333333335,
+      "size_fixed": 0.06916666666666667,
+      "size_iid": 0.2225,
+      "size_prewhite": 0.04083333333333333,
+      "true_lrv_ratio": 2.6363636363636362
+    },
+    {
+      "bw_auto": 9.4875,
+      "bw_fixed": 4.0,
+      "bw_iid": 0.0,
+      "bw_prewhite": 1.7275,
+      "lrv_ratio_auto": 2.4031219122134986,
+      "lrv_ratio_prewhite": 2.758986739298803,
+      "phi_u": 0.95,
+      "size_auto": 0.045,
+      "size_fixed": 0.0725,
+      "size_iid": 0.22416666666666665,
+      "size_prewhite": 0.04583333333333333,
+      "true_lrv_ratio": 2.8095238095238098
+    }
+  ],
+  "exp2_n_scan": [
+    {
+      "bw_auto": 6.34625,
+      "bw_prewhite": 1.35375,
+      "fixed_bw": 4,
+      "n": 100,
+      "size_auto": 0.05,
+      "size_fixed": 0.065,
+      "size_prewhite": 0.04125
+    },
+    {
+      "bw_auto": 8.21,
+      "bw_prewhite": 1.5675,
+      "fixed_bw": 4,
+      "n": 200,
+      "size_auto": 0.0375,
+      "size_fixed": 0.06125,
+      "size_prewhite": 0.04375
+    },
+    {
+      "bw_auto": 10.41375,
+      "bw_prewhite": 1.7,
+      "fixed_bw": 5,
+      "n": 400,
+      "size_auto": 0.05875,
+      "size_fixed": 0.07875,
+      "size_prewhite": 0.06
+    },
+    {
+      "bw_auto": 13.325,
+      "bw_prewhite": 2.37375,
+      "fixed_bw": 6,
+      "n": 800,
+      "size_auto": 0.065,
+      "size_fixed": 0.07375,
+      "size_prewhite": 0.0575
+    }
+  ],
+  "exp3_critical_values": {
+    "auto": 1.9833655765535447,
+    "fixed": 2.1026308767506166,
+    "iid": 3.0193027489646895,
+    "prewhite": 1.9316943802037878
+  },
+  "exp3_power": [
+    {
+      "beta": 0.0,
+      "reject_auto": 0.052222222222222225,
+      "reject_auto_crit": 0.05,
+      "reject_fixed": 0.07666666666666666,
+      "reject_fixed_crit": 0.05,
+      "reject_iid_crit": 0.05,
+      "reject_prewhite": 0.042222222222222223,
+      "reject_prewhite_crit": 0.05
+    },
+    {
+      "beta": 0.1,
+      "reject_auto": 0.13444444444444445,
+      "reject_auto_crit": 0.12555555555555556,
+      "reject_fixed": 0.16,
+      "reject_fixed_crit": 0.12,
+      "reject_iid_crit": 0.09333333333333334,
+      "reject_prewhite": 0.11777777777777777,
+      "reject_prewhite_crit": 0.12111111111111111
+    },
+    {
+      "beta": 0.2,
+      "reject_auto": 0.3377777777777778,
+      "reject_auto_crit": 0.3277777777777778,
+      "reject_fixed": 0.35444444444444445,
+      "reject_fixed_crit": 0.3088888888888889,
+      "reject_iid_crit": 0.2577777777777778,
+      "reject_prewhite": 0.29555555555555557,
+      "reject_prewhite_crit": 0.3
+    },
+    {
+      "beta": 0.3,
+      "reject_auto": 0.5711111111111111,
+      "reject_auto_crit": 0.5633333333333334,
+      "reject_fixed": 0.5866666666666667,
+      "reject_fixed_crit": 0.5344444444444445,
+      "reject_iid_crit": 0.48,
+      "reject_prewhite": 0.51,
+      "reject_prewhite_crit": 0.5188888888888888
+    },
+    {
+      "beta": 0.4,
+      "reject_auto": 0.7677777777777778,
+      "reject_auto_crit": 0.7666666666666667,
+      "reject_fixed": 0.7922222222222223,
+      "reject_fixed_crit": 0.7555555555555555,
+      "reject_iid_crit": 0.7188888888888889,
+      "reject_prewhite": 0.7233333333333334,
+      "reject_prewhite_crit": 0.7344444444444445
+    }
+  ],
+  "exp4_endogeneity": [
+    {
+      "c": 0.0,
+      "mean_beta": -0.0013281492421787148,
+      "size_auto": 0.04888888888888889,
+      "size_prewhite": 0.03888888888888889
+    },
+    {
+      "c": 0.3,
+      "mean_beta": 0.3041574997368816,
+      "size_auto": 0.5144444444444445,
+      "size_prewhite": 0.47888888888888886
+    },
+    {
+      "c": 0.6,
+      "mean_beta": 0.592761251463609,
+      "size_auto": 0.9644444444444444,
+      "size_prewhite": 0.9577777777777777
+    }
+  ],
+  "exp5_case": {
+    "beta_hat": 0.32808011125068587,
+    "bw_auto": 9,
+    "bw_fixed": 4,
+    "bw_prewhite": 1,
+    "n": 240,
+    "path_offset": 6,
+    "t_auto": 2.087536239523559,
+    "t_fixed": 2.0624246819933747,
+    "t_iid": 2.819792115182685,
+    "t_prewhite": 1.8161898394588398,
+    "true_beta": 0.4
+  },
+  "fixed_bw_n200": 4,
+  "methods": [
+    "iid",
+    "fixed",
+    "auto",
+    "prewhite"
+  ],
+  "n_base": 200,
+  "n_rep_power": 900,
+  "n_rep_scan": 800,
+  "n_rep_size": 1200,
+  "phi_x": 0.5,
+  "seed": 20261203
+}
