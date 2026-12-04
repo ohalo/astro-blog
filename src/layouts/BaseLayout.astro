@@ -46,9 +46,13 @@ const {
 // Pagefind 收录控制：只要站点上出现 data-pagefind-body，没有该属性的页面一律不进索引。
 // 这里统一给中文正式页面加标记，排除 404 与所有 /en/*（英文页目前只是中文内容的镜像/跳转壳，
 // 索引它们会让搜索结果重复且 35% 指向无效页）。将来真有英文正文时再按 locale 精细放开。
+// 同时排除 /tags/*：实测索引里 2364/4292（55%）是 tag 页（含 485 个分页），
+// 搜「量化」前 20 条全是 tag 分页，文章被完全挤出结果；tag 导航仍由 /tags 页面与 sitemap 承担。
 const pathname = Astro.url.pathname
 const pagefindIndexable =
-  locale !== 'en' && !/^\/404(?:\.html)?\/?$/.test(pathname)
+  locale !== 'en' &&
+  !/^\/404(?:\.html)?\/?$/.test(pathname) &&
+  !/^\/tags(?:\/|$)/.test(pathname)
 ---
 
 <html lang={locale === 'en' ? 'en' : 'zh-CN'}>
