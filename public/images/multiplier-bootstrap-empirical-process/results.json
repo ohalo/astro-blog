@@ -1,0 +1,143 @@
+{
+  "seed": 20261204,
+  "known_f": {
+    "n": 200,
+    "reps": 600,
+    "b": 299,
+    "classic_crit": 0.09616652224137047,
+    "mean_mult_crit": 0.08823541244972878,
+    "mean_d": 0.05438026175970558,
+    "size_classic": 0.016666666666666666,
+    "size_multiplier": 0.03666666666666667
+  },
+  "lilliefors": {
+    "50": {
+      "size_classic": 0.0,
+      "size_naive": 0.0,
+      "size_corrected": 0.0825,
+      "mean_crit_corrected": 0.10885946621203109,
+      "mean_crit_naive": 0.17452866839852668
+    },
+    "100": {
+      "size_classic": 0.0,
+      "size_naive": 0.0,
+      "size_corrected": 0.0575,
+      "mean_crit_corrected": 0.07852426930436275,
+      "mean_crit_naive": 0.12377057845917475
+    },
+    "200": {
+      "size_classic": 0.0,
+      "size_naive": 0.0,
+      "size_corrected": 0.0525,
+      "mean_crit_corrected": 0.05605234662841247,
+      "mean_crit_naive": 0.08816529632923793
+    },
+    "500": {
+      "size_classic": 0.0,
+      "size_naive": 0.0,
+      "size_corrected": 0.0225,
+      "mean_crit_corrected": 0.035722419123374566,
+      "mean_crit_naive": 0.05546521836366656
+    },
+    "1000": {
+      "size_classic": 0.0,
+      "size_naive": 0.0,
+      "size_corrected": 0.0525,
+      "mean_crit_corrected": 0.02531760665002253,
+      "mean_crit_naive": 0.03930515932631017
+    }
+  },
+  "ar1_block": {
+    "phi": 0.5,
+    "n": 200,
+    "reps": 500,
+    "b": 249,
+    "theory_lrv_factor_at_median": 2.3071757571274203,
+    "mean_d": 0.07023669794101822,
+    "sizes": {
+      "L2": 0.154,
+      "L5": 0.08,
+      "L10": 0.064,
+      "L20": 0.058,
+      "L40": 0.054,
+      "L80": 0.14,
+      "iid": 0.24,
+      "classic": 0.174
+    },
+    "block_lengths": [
+      2,
+      5,
+      10,
+      20,
+      40,
+      80
+    ]
+  },
+  "alpha_curve": {
+    "n": 200,
+    "reps": 500,
+    "alphas": [
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "rates": {
+      "0.01": {
+        "classic": 0.0,
+        "multiplier": 0.016
+      },
+      "0.025": {
+        "classic": 0.0,
+        "multiplier": 0.038
+      },
+      "0.05": {
+        "classic": 0.0,
+        "multiplier": 0.06
+      },
+      "0.1": {
+        "classic": 0.0,
+        "multiplier": 0.112
+      },
+      "0.2": {
+        "classic": 0.0,
+        "multiplier": 0.224
+      }
+    },
+    "mean_crit_95": 0.055983602893143004
+  },
+  "power_mix": {
+    "n": 200,
+    "reps": 400,
+    "mixes": [
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "power": {
+      "0.0": {
+        "classic": 0.0,
+        "multiplier": 0.05
+      },
+      "0.05": {
+        "classic": 0.02,
+        "multiplier": 0.29
+      },
+      "0.1": {
+        "classic": 0.0875,
+        "multiplier": 0.6075
+      },
+      "0.2": {
+        "classic": 0.3475,
+        "multiplier": 0.9325
+      },
+      "0.3": {
+        "classic": 0.43,
+        "multiplier": 0.9625
+      }
+    }
+  }
+}
