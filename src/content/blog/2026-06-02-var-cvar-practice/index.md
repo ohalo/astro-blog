@@ -191,6 +191,10 @@ cvar_99 = historical_cvar(hs300_returns, 0.99)
 print(f"99% CVaR: {cvar_99:.2%}")
 ```
 
+<quant-lab lab="var"></quant-lab>
+
+自己动手改一改：把置信度从 95% 拖到 99%。越线天数只剩两三天，CVaR 几乎和 VaR 贴在一起——不是尾部变安全了，而是尾部样本太少、估计本身不可靠了。这正是下文 LTCM 用生命换来的教训。
+
 ### 实际案例：LTCM的崩盘
 
 **长期资本管理公司（LTCM）** 在1998年破产，是VaR失效的经典案例。

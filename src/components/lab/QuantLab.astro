@@ -3,11 +3,15 @@
  * QuantLab：文章内「参数实验」卡片（Web Component，纯浏览器计算）
  *
  * 用法（markdown 里直接写自定义元素）：
- *   <quant-lab lab="kelly"></quant-lab>
+ *   <quant-lab lab="kelly"></quant-lab>    凯利下注：最优点与破产深渊（纯数学）
+ *   <quant-lab lab="var"></quant-lab>      VaR/CVaR 历史模拟器（真实茅台日线）
+ *   <quant-lab lab="voltgt"></quant-lab>   波动率目标策略（真实茅台日线）
  *
  * 设计：
  * - Shadow DOM 自包含样式，继承主题的 CSS 变量（--foreground/--muted/--primary…）
  * - echarts 与 dash 同款按需引入（echarts/core + use），IntersectionObserver 可见时才加载
+ * - 需要真实数据的实验先 fetch /data/kline/600519.json（兼容 kline[] 与 periods.d[] 两种形态），
+ *   失败显示提示、点击重试，不影响页面其余部分
  * - 蒙特卡洛用固定种子的 mulberry32，拖滑块结果稳定可复现
  * - 页面没有 <quant-lab> 时脚本直接返回，不给普通文章页加负担
  */
@@ -29,10 +33,53 @@
   const signedPct = (x: number, d = 2) => `${x >= 0 ? '+' : ''}${(x * 100).toFixed(d)}%`
   const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x))
 
+  const money = (x: number) =>
+    x >= 1e8 ? `¥${(x / 1e8).toFixed(2)} 亿` : x >= 1e4 ? `¥${(x / 1e4).toFixed(1)} 万` : `¥${Math.round(x)}`
+
   // 主题色：从 :root 的 CSS 变量取（纯 HSL 三元组），取不到用中灰兜底
   const cssv = (name: string, fb: string) => {
     const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
     return v ? `hsl(${v})` : fb
+  }
+
+  // ---------- 真实行情数据（茅台日线，dash 同源） ----------
+  interface KlineData {
+    name: string
+    dates: string[]
+    closes: number[]
+    /** 日简单收益，长度 = closes.length - 1 */
+    returns: number[]
+  }
+
+  let klinePromise: Promise<KlineData> | null = null
+
+  function loadKline(): Promise<KlineData> {
+    if (!klinePromise) {
+      klinePromise = (async () => {
+        const r = await fetch('/data/kline/600519.json')
+        if (!r.ok) throw new Error(`HTTP ${r.status}`)
+        const j: any = await r.json()
+        // 兼容两种落盘形态：kline[] 与 periods.d[]
+        const bars: { t: string; c: number }[] = j.kline ?? j.periods?.d ?? []
+        if (bars.length < 60) throw new Error('数据行数不足')
+        const dates = bars.map((b) => b.t)
+        const closes = bars.map((b) => b.c)
+        const returns: number[] = []
+        for (let i = 1; i < closes.length; i++) returns.push(closes[i] / closes[i - 1] - 1)
+        return { name: j.name ?? '贵州茅台', dates, closes, returns }
+      })().catch((e) => {
+        klinePromise = null // 允许重试
+        throw e
+      })
+    }
+    return klinePromise
+  }
+
+  // ---------- 统计工具 ----------
+  const mean = (a: number[]) => a.reduce((s, x) => s + x, 0) / a.length
+  const stdev = (a: number[]) => {
+    const m = mean(a)
+    return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1))
   }
 
   // ---------- 实验注册表 ----------
@@ -43,100 +90,48 @@
     max: number
     step: number
     def: number
-    /** 显示为百分比时的精度（乘 100 后的小数位） */
-    dp: number
+    fmt: (v: number) => string
+  }
+
+  interface Verdict {
+    text: string
+    kind: 'safe' | 'ok' | 'warn' | 'danger'
   }
 
   interface LabDef {
     title: string
+    tag?: string
     params: ParamDef[]
-    fstar: (P: Record<string, number>) => number
-    /** 左轴解析曲线（不依赖模拟） */
-    growthCurve: (P: Record<string, number>) => { xs: number[]; ys: number[] }
-    /** 当前 f 的破产概率（解析或高频小模拟） */
-    ruinAt: (P: Record<string, number>) => number
-    /** 全 f 网格的破产概率（蒙特卡洛，昂贵，去抖后算） */
-    ruinGrid: (P: Record<string, number>) => { xs: number[]; ys: number[] }
-    readout: (P: Record<string, number>) => string[]
-    verdict: (P: Record<string, number>) => { text: string; kind: 'safe' | 'ok' | 'warn' | 'danger' }
+    /** 需要真实日线数据 */
+    needsData?: boolean
+    /** 改动哪些参数需要重算（'all' = 全部）；其余参数走轻量重绘 */
+    heavyOn: 'all' | string[]
+    axisNote?: string
+    foot?: string
+    /** echarts option（数据实验里 data 可能为 null 前已被守卫） */
+    chart: (P: Record<string, number>, data: KlineData | null) => any
+    readout: (P: Record<string, number>, data: KlineData | null) => string[]
+    verdict: (P: Record<string, number>, data: KlineData | null) => Verdict
   }
 
+  const fmtPct1 = (v: number) => {
+    const x = v * 100
+    return `${Number.isInteger(x) ? x : x.toFixed(1)}%`
+  }
+  const fmtX = (v: number) => `${v.toFixed(2)}×`
+  const fmtDay = (v: number) => `${Math.round(v)} 日`
+  const fmtWan = (v: number) => `${Math.round(v)} 万`
+
+  const axisColor = () => cssv('--muted-foreground', '#6b7280')
+  const splitColor = () => 'hsl(0 0% 50% / 0.18)'
+  const primaryColor = () => cssv('--primary', '#3b82f6')
+
+  // ================= 实验 1：凯利下注 =================
   const KELLY_F_MAX = 0.95
   const KELLY_HANDS = 100
   const KELLY_GRID_POINTS = 40
   const KELLY_GRID_SIMS = 220
   const KELLY_NOW_SIMS = 1200
-
-  const kelly: LabDef = {
-    title: '凯利下注：最优点与破产深渊',
-    params: [
-      { key: 'p', label: '胜率 p', min: 0.4, max: 0.75, step: 0.005, def: 0.55, dp: 1 },
-      { key: 'b', label: '盈亏比 b', min: 0.5, max: 3, step: 0.05, def: 2, dp: 2 },
-      { key: 'f', label: '下注比例 f', min: 0, max: KELLY_F_MAX, step: 0.005, def: 0.325, dp: 1 }
-    ],
-    fstar: (P) => {
-      const { p, b } = P
-      const fs = (p * b - (1 - p)) / b
-      return fs > 0 ? clamp(fs, 0, KELLY_F_MAX) : 0
-    },
-    growthCurve: (P) => {
-      const { p, b } = P
-      const xs: number[] = []
-      const ys: number[] = []
-      const n = 160
-      for (let i = 0; i <= n; i++) {
-        const f = (i / n) * KELLY_F_MAX
-        xs.push(f)
-        ys.push(f <= 0 ? 0 : p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f))
-      }
-      return { xs, ys }
-    },
-    ruinAt: (P) => {
-      const { p, b, f } = P
-      if (f <= 0) return 0
-      if (f >= 1) return 1
-      // 固定种子下，对每个 f 直接跑 sims 条路径
-      return ruinSim(p, b, f, KELLY_NOW_SIMS, 0x4b45_4c4c)
-    },
-    ruinGrid: (P) => {
-      const { p, b } = P
-      const xs: number[] = []
-      const ys: number[] = []
-      for (let i = 1; i <= KELLY_GRID_POINTS; i++) {
-        const f = (i / KELLY_GRID_POINTS) * KELLY_F_MAX
-        xs.push(f)
-        ys.push(ruinSim(p, b, f, KELLY_GRID_SIMS, 0x4b45_4c4c + i))
-      }
-      return { xs, ys }
-    },
-    readout: (P) => {
-      const { p, b, f } = P
-      const fs = kelly.fstar(P)
-      const g = f <= 0 ? 0 : p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f)
-      const ru = kelly.ruinAt(P)
-      const fstarLine =
-        fs > 0.001
-          ? `f* = (p·b − q)/b = ${pct(fs)}`
-          : `f* ≤ 0：当前 p=${pct(p, 1)}、b=${b.toFixed(2)} 没有优势，任何下注长期都是负增长`
-      return [
-        fstarLine,
-        `当前 f = ${pct(f)} · 每局期望对数增长 ${signedPct(g)} · ${KELLY_HANDS} 局内破产概率 ≈ ${pct(ru, 1)}（${KELLY_NOW_SIMS} 条路径）`
-      ]
-    },
-    verdict: (P) => {
-      const { f } = P
-      const fs = kelly.fstar(P)
-      if (fs <= 0.001) return { text: '⚠️ 没有优势就别下注——先回去修胜率/赔率，而不是调仓位。', kind: 'danger' }
-      const r = f / fs
-      if (r < 0.5)
-        return { text: '🐢 明显低于最优：增长没吃满，但破产概率几乎为零——半凯利正是稳健派的默认选择。', kind: 'safe' }
-      if (r <= 1.2)
-        return { text: '✅ 半凯利 ~ 全凯利之间：增长率损失很小，还留着安全边际，这是实战常用区间。', kind: 'ok' }
-      if (r <= 1.6)
-        return { text: '⚠️ 已超过最优下注：每局增长率开始下降，破产概率加速上升。', kind: 'warn' }
-      return { text: '🔥 深度超注：增长率明显变差、破产概率飙升——这就是“全凯利是实战自杀”的右半边。', kind: 'danger' }
-    }
-  }
 
   /** 蒙特卡洛：f 比例重复下注 hands 局，净值跌破 1% 记为破产 */
   function ruinSim(p: number, b: number, f: number, sims: number, seed: number): number {
@@ -160,7 +155,527 @@
     return cnt / sims
   }
 
-  const LABS: Record<string, LabDef> = { kelly }
+  const kellyFstar = (P: Record<string, number>) => {
+    const { p, b } = P
+    const fs = (p * b - (1 - p)) / b
+    return fs > 0 ? clamp(fs, 0, KELLY_F_MAX) : 0
+  }
+
+  const kelly: LabDef = {
+    title: '凯利下注：最优点与破产深渊',
+    params: [
+      { key: 'p', label: '胜率 p', min: 0.4, max: 0.75, step: 0.005, def: 0.55, fmt: fmtPct1 },
+      { key: 'b', label: '盈亏比 b', min: 0.5, max: 3, step: 0.05, def: 2, fmt: fmtX },
+      { key: 'f', label: '下注比例 f', min: 0, max: KELLY_F_MAX, step: 0.005, def: 0.325, fmt: fmtPct1 }
+    ],
+    heavyOn: ['p', 'b'],
+    axisNote: '左轴：每局期望对数增长 g(f) · 右轴：100 局内破产概率（蒙特卡洛）',
+    foot: '模型推导见正文 ↑ · 破产 = 100 局内净值跌破 1%，蒙特卡洛模拟',
+    // 破产网格按 p/b 缓存：拖 f 时不重算模拟
+    chart: (() => {
+      let cacheKey = ''
+      let cache: { xs: number[]; ys: number[] } | null = null
+      return (P: Record<string, number>) => {
+        const { p, b, f } = P
+        const key = `${p}|${b}`
+        if (!cache || cacheKey !== key) {
+          const xs: number[] = []
+          const ys: number[] = []
+          for (let i = 1; i <= KELLY_GRID_POINTS; i++) {
+            const gf = (i / KELLY_GRID_POINTS) * KELLY_F_MAX
+            xs.push(gf)
+            ys.push(ruinSim(p, b, gf, KELLY_GRID_SIMS, 0x4b45_4c4c + i))
+          }
+          cache = { xs, ys }
+          cacheKey = key
+        }
+        const growth = { xs: [] as number[], ys: [] as number[] }
+        for (let i = 0; i <= 160; i++) {
+          const gf = (i / 160) * KELLY_F_MAX
+          growth.xs.push(gf)
+          growth.ys.push(gf <= 0 ? 0 : p * Math.log(1 + gf * b) + (1 - p) * Math.log(1 - gf))
+        }
+        const fs = kellyFstar(P)
+        const gNow = f <= 0 ? 0 : p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f)
+        const axis = axisColor()
+        const split = splitColor()
+        const primary = primaryColor()
+        return {
+          animation: false,
+          grid: { left: 46, right: 44, top: 28, bottom: 24 },
+          tooltip: {
+            trigger: 'axis',
+            formatter: (ps: any[]) => {
+              const fx = (Number(ps[0]?.axisValue) * 100).toFixed(1)
+              const rows = ps
+                .map((x) => {
+                  const v = Array.isArray(x.value) ? Number(x.value[1]) : Number(x.value)
+                  return `${x.marker}${x.seriesName}：${(v * 100).toFixed(2)}%`
+                })
+                .join('<br/>')
+              return `下注比例 f = ${fx}%<br/>${rows}`
+            }
+          },
+          xAxis: {
+            type: 'value',
+            min: 0,
+            max: KELLY_F_MAX,
+            axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${Math.round(v * 100)}%` },
+            axisLine: { lineStyle: { color: split } },
+            splitLine: { show: false }
+          },
+          yAxis: [
+            {
+              type: 'value',
+              name: 'g(f)/局',
+              nameTextStyle: { color: axis, fontSize: 10 },
+              axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${(v * 100).toFixed(1)}%` },
+              splitLine: { lineStyle: { color: split } }
+            },
+            {
+              type: 'value',
+              name: '破产率',
+              min: 0,
+              max: 1,
+              nameTextStyle: { color: axis, fontSize: 10 },
+              axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${Math.round(v * 100)}%` },
+              splitLine: { show: false }
+            }
+          ],
+          series: [
+            {
+              name: '每局期望对数增长',
+              type: 'line',
+              smooth: true,
+              showSymbol: false,
+              data: growth.xs.map((x, i) => [x, growth.ys[i]]),
+              lineStyle: { color: primary, width: 2 },
+              itemStyle: { color: primary },
+              z: 3,
+              markLine: {
+                symbol: 'none',
+                silent: true,
+                lineStyle: { color: axis, type: 'dashed', width: 1 },
+                label: {
+                  color: axis,
+                  fontSize: 10,
+                  formatter: () => `f=${(f * 100).toFixed(0)}%`,
+                  position: 'insideEndTop'
+                },
+                data: [{ xAxis: f }]
+              },
+              markPoint:
+                fs > 0.001
+                  ? {
+                      symbolSize: 42,
+                      itemStyle: { color: primary },
+                      label: { fontSize: 9, color: '#fff', formatter: () => `f* ${(fs * 100).toFixed(0)}%` },
+                      data: [{ coord: [fs, p * Math.log(1 + fs * b) + (1 - p) * Math.log(1 - fs)] }]
+                    }
+                  : { data: [] }
+            },
+            {
+              name: '100 局内破产概率',
+              type: 'line',
+              yAxisIndex: 1,
+              showSymbol: false,
+              step: 'middle',
+              data: cache.xs.map((x, i) => [x, cache.ys[i]]),
+              lineStyle: { color: '#e5484d', width: 1.5, type: 'dashed' },
+              itemStyle: { color: '#e5484d' },
+              areaStyle: { color: 'rgba(229,72,77,0.08)' },
+              z: 2
+            },
+            {
+              name: '当前下注',
+              type: 'scatter',
+              symbolSize: 9,
+              data: [[f, gNow]],
+              itemStyle: { color: primary, borderColor: '#fff', borderWidth: 1.5 },
+              z: 5
+            }
+          ]
+        }
+      }
+    })(),
+    readout: (P) => {
+      const { p, b, f } = P
+      const fs = kellyFstar(P)
+      const g = f <= 0 ? 0 : p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f)
+      const ru = f <= 0 || f >= 1 ? (f >= 1 ? 1 : 0) : ruinSim(p, b, f, KELLY_NOW_SIMS, 0x4b45_4c4c)
+      const fstarLine =
+        fs > 0.001
+          ? `f* = (p·b − q)/b = ${pct(fs)}`
+          : `f* ≤ 0：当前 p=${pct(p, 1)}、b=${b.toFixed(2)} 没有优势，任何下注长期都是负增长`
+      return [
+        fstarLine,
+        `当前 f = ${pct(f)} · 每局期望对数增长 ${signedPct(g)} · ${KELLY_HANDS} 局内破产概率 ≈ ${pct(ru, 1)}（${KELLY_NOW_SIMS} 条路径）`
+      ]
+    },
+    verdict: (P) => {
+      const { f } = P
+      const fs = kellyFstar(P)
+      if (fs <= 0.001) return { text: '⚠️ 没有优势就别下注——先回去修胜率/赔率，而不是调仓位。', kind: 'danger' }
+      const r = f / fs
+      if (r < 0.5)
+        return { text: '🐢 明显低于最优：增长没吃满，但破产概率几乎为零——半凯利正是稳健派的默认选择。', kind: 'safe' }
+      if (r <= 1.2)
+        return { text: '✅ 半凯利 ~ 全凯利之间：增长率损失很小，还留着安全边际，这是实战常用区间。', kind: 'ok' }
+      if (r <= 1.6) return { text: '⚠️ 已超过最优下注：每局增长率开始下降，破产概率加速上升。', kind: 'warn' }
+      return { text: '🔥 深度超注：增长率明显变差、破产概率飙升——这就是“全凯利是实战自杀”的右半边。', kind: 'danger' }
+    }
+  }
+
+  // ================= 实验 2：VaR / CVaR 历史模拟 =================
+  interface VaRStats {
+    win: number
+    conf: number
+    varL: number
+    cvarL: number
+    losses: number
+    expected: number
+    price: number
+  }
+
+  function varStats(P: Record<string, number>, data: KlineData): VaRStats {
+    const { returns, closes } = data
+    const win = clamp(Math.round(P.win), 60, returns.length)
+    const rs = returns.slice(returns.length - win)
+    const s = [...rs].sort((a, b) => a - b)
+    const conf = P.conf
+    const qidx = (1 - conf) * (s.length - 1)
+    const i = Math.floor(qidx)
+    const frac = qidx - i
+    const qv = s[i] + ((s[Math.min(i + 1, s.length - 1)] ?? s[i]) - s[i]) * frac
+    const varL = Math.max(0, -qv)
+    const losses = s.filter((x) => x <= qv)
+    const cvarL = losses.length ? Math.max(0, -mean(losses)) : varL
+    return {
+      win,
+      conf,
+      varL,
+      cvarL,
+      losses: losses.length,
+      expected: (1 - conf) * win,
+      price: closes[closes.length - 1]
+    }
+  }
+
+  const varLab: LabDef = {
+    title: 'VaR / CVaR：尾部到底有多深',
+    tag: '真实茅台日线 · 浏览器实时计算',
+    needsData: true,
+    heavyOn: 'all',
+    params: [
+      { key: 'conf', label: '置信度', min: 0.9, max: 0.995, step: 0.005, def: 0.95, fmt: fmtPct1 },
+      { key: 'win', label: '回看窗口', min: 60, max: 500, step: 1, def: 249, fmt: fmtDay },
+      { key: 'm', label: '持仓金额', min: 10, max: 1000, step: 10, def: 100, fmt: fmtWan }
+    ],
+    axisNote: 'X 轴：回看窗口内日收益分布 · 红柱 = 越过 VaR 的日子 · 虚线 = VaR，实线 = CVaR',
+    foot: '数据：真实行情（600519 日线）· 历史模拟是“重演历史”，不是预测未来',
+    chart: (P, data) => {
+      if (!data) return {}
+      const st = varStats(P, data)
+      const rs = data.returns.slice(data.returns.length - st.win)
+      const lo = Math.min(...rs)
+      const hi = Math.max(...rs)
+      const BINS = 26
+      const bw = (hi - lo) / BINS || 0.001
+      const counts = new Array<number>(BINS).fill(0)
+      for (const x of rs) counts[clamp(Math.floor((x - lo) / bw), 0, BINS - 1)]++
+      const axis = axisColor()
+      const split = splitColor()
+      const cl = (st.conf * 100).toFixed(st.conf * 1000 % 10 === 0 ? 0 : 1)
+      return {
+        animation: false,
+        grid: { left: 46, right: 18, top: 30, bottom: 26 },
+        tooltip: {
+          trigger: 'axis',
+          formatter: (ps: any[]) => {
+            const x0 = ps[0]
+            if (!x0) return ''
+            const xr = (Number(x0.axisValue) * 100).toFixed(2)
+            const v = Array.isArray(x0.value) ? Number(x0.value[1]) : Number(x0.value)
+            return `日收益 ≈ ${xr}%<br/>出现 ${v} 天`
+          }
+        },
+        xAxis: {
+          type: 'value',
+          min: lo - bw,
+          max: hi + bw,
+          axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${(v * 100).toFixed(1)}%` },
+          axisLine: { lineStyle: { color: split } },
+          splitLine: { show: false }
+        },
+        yAxis: {
+          type: 'value',
+          name: '频数',
+          nameTextStyle: { color: axis, fontSize: 10 },
+          axisLabel: { color: axis, fontSize: 10 },
+          splitLine: { lineStyle: { color: split } }
+        },
+        series: [
+          {
+            name: '频数',
+            type: 'bar',
+            barWidth: '92%',
+            data: counts.map((c, k) => [lo + bw * (k + 0.5), c]),
+            itemStyle: {
+              color: (prm: any) => (Number(prm.value[0]) <= -st.varL ? 'rgba(229,72,77,0.72)' : 'hsl(0 0% 50% / 0.4)')
+            },
+            markLine: {
+              symbol: 'none',
+              silent: true,
+              data: [
+                {
+                  xAxis: -st.varL,
+                  lineStyle: { color: '#e5484d', type: 'dashed', width: 1.5 },
+                  label: { color: '#e5484d', fontSize: 10, formatter: () => `VaR${cl} −${(st.varL * 100).toFixed(2)}%`, position: 'insideStartTop' }
+                },
+                {
+                  xAxis: -st.cvarL,
+                  lineStyle: { color: '#b91c1c', type: 'solid', width: 1.5 },
+                  label: { color: '#b91c1c', fontSize: 10, formatter: () => `CVaR −${(st.cvarL * 100).toFixed(2)}%`, position: 'insideEndTop' }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    readout: (P, data) => {
+      if (!data) return ['📊 正在获取真实日线数据…']
+      const st = varStats(P, data)
+      const pos = P.m * 1e4
+      const close = Math.abs(st.losses - st.expected) <= Math.max(1, st.expected * 0.15) ? '，与理论吻合 ✓' : ''
+      return [
+        `VaR${(st.conf * 100).toFixed(0)} = ${pct(st.varL, 2)} → ${fmtWan(P.m)}持仓的最差单日 ≈ ${money(st.varL * pos)}`,
+        `CVaR = ${pct(st.cvarL, 2)} → 一旦破线，平均单日损失 ≈ ${money(st.cvarL * pos)}（尾部均值）`,
+        `回测：${st.win} 天里越过 VaR ${st.losses} 天（理论 ${st.expected.toFixed(1)} 天）${close}`
+      ]
+    },
+    verdict: (P, data) => {
+      if (!data) return { text: '', kind: 'ok' }
+      const st = varStats(P, data)
+      const ratio = st.varL > 0 ? st.cvarL / st.varL : 0
+      if (P.conf >= 0.99)
+        return { text: '⚠️ 99% 置信度：尾部只剩两三个样本，CVaR 被个别极端行情主导——这正是 LTCM 倒下的地方（见下文案例）。', kind: 'warn' }
+      if (ratio >= 1.3)
+        return { text: `CVaR 是 VaR 的 ${ratio.toFixed(1)} 倍——尾部很肥：VaR 说“最多亏到这”，CVaR 说“一旦破线平均亏到这”。两个一起看才完整。`, kind: 'ok' }
+      if (ratio <= 1.08)
+        return { text: '尾部很薄——CVaR 与 VaR 几乎贴着，这段时间风险画像温和。但温和 ≠ 安全，继续盯回测越线天数。', kind: 'safe' }
+      return { text: 'CVaR 明显大于 VaR——尾部正在变厚，别只盯 VaR，破线之后的平均损失才是真痛。', kind: 'ok' }
+    }
+  }
+
+  // ================= 实验 3：波动率目标策略 =================
+  interface VolStats {
+    n: number
+    ann: number
+    vol: number
+    mdd: number
+    annB: number
+    volB: number
+    mddB: number
+    avgLev: number
+    hit: number
+  }
+
+  function volStats(P: Record<string, number>, data: KlineData): VolStats {
+    const { returns } = data
+    const lb = Math.round(P.lb)
+    const target = P.target
+    const cap = P.cap
+    let eq = 1
+    let eqB = 1
+    let sumLev = 0
+    let cnt = 0
+    let hit = 0
+    let peak = 1
+    let mdd = 0
+    const eqs: number[] = [1]
+    const eqBs: number[] = [1]
+    const daily: number[] = []
+    const dailyB: number[] = []
+    for (let t = 0; t < returns.length; t++) {
+      const w0 = Math.max(0, t - lb)
+      const w = returns.slice(w0, t)
+      if (w.length < lb) continue // 预热期不交易
+      const vol = stdev(w) * Math.sqrt(252)
+      const lev = Math.min(cap, target / (vol || 1e-9))
+      sumLev += lev
+      cnt++
+      if (lev >= cap - 1e-9) hit++
+      const x = returns[t]
+      eq *= 1 + lev * x
+      eqB *= 1 + x
+      eqs.push(eq)
+      eqBs.push(eqB)
+      daily.push(lev * x)
+      dailyB.push(x)
+      peak = Math.max(peak, eq)
+      mdd = Math.min(mdd, eq / peak - 1)
+    }
+    const n = cnt
+    const ann = n ? Math.pow(eqs[n], 252 / n) - 1 : 0
+    const annB = Math.pow(eqBs[n], 252 / n) - 1
+    const vol = daily.length ? stdev(daily) * Math.sqrt(252) : 0
+    const volB = dailyB.length ? stdev(dailyB) * Math.sqrt(252) : 0
+    let peakB = 1
+    let mddB = 0
+    for (const x of eqBs) {
+      peakB = Math.max(peakB, x)
+      mddB = Math.min(mddB, x / peakB - 1)
+    }
+    return { n, ann, vol, mdd, annB, volB, mddB, avgLev: cnt ? sumLev / cnt : 0, hit }
+  }
+
+  const voltgt: LabDef = {
+    title: '波动率目标：把风险“削平”的杠杆',
+    tag: '真实茅台日线 · 浏览器实时回测',
+    needsData: true,
+    heavyOn: 'all',
+    params: [
+      { key: 'target', label: '目标波动', min: 0.05, max: 0.3, step: 0.01, def: 0.15, fmt: fmtPct1 },
+      { key: 'cap', label: '杠杆上限', min: 1, max: 6, step: 0.5, def: 1.5, fmt: fmtX },
+      { key: 'lb', label: '估计窗口', min: 10, max: 120, step: 5, def: 20, fmt: fmtDay }
+    ],
+    axisNote: '左轴：累计净值 · 右轴：当日杠杆（前 N 日波动决定、次日生效）',
+    foot: '数据：真实行情（600519 日线）· 未计交易成本与融资利率',
+    chart: (P, data) => {
+      if (!data) return {}
+      const { returns, dates } = data
+      const lb = Math.round(P.lb)
+      const target = P.target
+      const cap = P.cap
+      const eqPath: (number | null)[] = new Array(dates.length).fill(null)
+      const eqBPath: (number | null)[] = new Array(dates.length).fill(null)
+      const levPath: (number | null)[] = new Array(dates.length).fill(null)
+      let eq = 1
+      let eqB = 1
+      eqPath[0] = 1
+      eqBPath[0] = 1
+      for (let t = 0; t < returns.length; t++) {
+        const w0 = Math.max(0, t - lb)
+        const w = returns.slice(w0, t)
+        if (w.length < lb) continue
+        const vol = stdev(w) * Math.sqrt(252)
+        const lev = Math.min(cap, target / (vol || 1e-9))
+        const x = returns[t]
+        eq *= 1 + lev * x
+        eqB *= 1 + x
+        eqPath[t + 1] = eq
+        eqBPath[t + 1] = eqB
+        levPath[t + 1] = lev
+      }
+      const axis = axisColor()
+      const split = splitColor()
+      const primary = primaryColor()
+      return {
+        animation: false,
+        grid: { left: 50, right: 44, top: 30, bottom: 26 },
+        tooltip: {
+          trigger: 'axis',
+          formatter: (ps: any[]) => {
+            const rows = ps
+              .filter((x) => x.value != null)
+              .map((x) =>
+                x.seriesName.includes('杠杆')
+                  ? `${x.marker}${x.seriesName}：${Number(x.value).toFixed(2)}×`
+                  : `${x.marker}${x.seriesName}：${(Number(x.value) * 100).toFixed(1)}%`
+              )
+              .join('<br/>')
+            return `${ps[0]?.axisValue ?? ''}<br/>${rows}`
+          }
+        },
+        xAxis: {
+          type: 'category',
+          data: dates,
+          boundaryGap: false,
+          axisLabel: { color: axis, fontSize: 10, formatter: (v: string) => v.slice(5), interval: Math.floor(dates.length / 6) },
+          axisLine: { lineStyle: { color: split } },
+          splitLine: { show: false }
+        },
+        yAxis: [
+          {
+            type: 'value',
+            name: '净值',
+            nameTextStyle: { color: axis, fontSize: 10 },
+            scale: true,
+            axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${(v * 100).toFixed(0)}%` },
+            splitLine: { lineStyle: { color: split } }
+          },
+          {
+            type: 'value',
+            name: '杠杆',
+            min: 0,
+            max: cap,
+            nameTextStyle: { color: axis, fontSize: 10 },
+            axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${v}×` },
+            splitLine: { show: false }
+          }
+        ],
+        series: [
+          {
+            name: '波动率目标策略',
+            type: 'line',
+            showSymbol: false,
+            connectNulls: false,
+            data: eqPath,
+            lineStyle: { color: primary, width: 2 },
+            itemStyle: { color: primary },
+            z: 3
+          },
+          {
+            name: '买入持有',
+            type: 'line',
+            showSymbol: false,
+            connectNulls: false,
+            data: eqBPath,
+            lineStyle: { color: axis, width: 1.2 },
+            itemStyle: { color: axis },
+            z: 2
+          },
+          {
+            name: '杠杆（右轴）',
+            type: 'line',
+            yAxisIndex: 1,
+            showSymbol: false,
+            step: 'end',
+            connectNulls: false,
+            data: levPath,
+            lineStyle: { color: '#d97706', width: 1, opacity: 0.85 },
+            itemStyle: { color: '#d97706' },
+            z: 1
+          }
+        ]
+      }
+    },
+    readout: (P, data) => {
+      if (!data) return ['📊 正在获取真实日线数据…']
+      const st = volStats(P, data)
+      return [
+        `波动率目标：年化 ${pct(st.ann, 1)} · 年化波动 ${pct(st.vol, 1)} · 最大回撤 ${pct(st.mdd, 1)}`,
+        `买入持有：年化 ${pct(st.annB, 1)} · 年化波动 ${pct(st.volB, 1)} · 最大回撤 ${pct(st.mddB, 1)}`,
+        `平均杠杆 ${st.avgLev.toFixed(2)}× · 顶格 ${st.hit} 天（上限 ${P.cap.toFixed(1)}×）· 回测 ${st.n} 个交易日`
+      ]
+    },
+    verdict: (P, data) => {
+      if (!data) return { text: '', kind: 'ok' }
+      const st = volStats(P, data)
+      if (!st.n) return { text: '估计窗口太长，样本不够——把窗口调短一点。', kind: 'warn' }
+      if (st.avgLev >= P.cap * 0.85)
+        return { text: '⚠️ 杠杆长期顶格——波动上来时减不动杠杆，实现波动依然超标。这是波动率目标策略最脆弱的时刻（见正文「黑天鹅事件」一节）。', kind: 'warn' }
+      const drift = Math.abs(st.vol - P.target) / P.target
+      if (drift <= 0.3)
+        return { text: `实现年化波动 ${pct(st.vol, 0)} 贴近目标 ${pct(P.target, 0)}——波动控制生效，最大回撤 ${pct(st.mdd, 1)} 也比买入持有的 ${pct(st.mddB, 1)} 浅。`, kind: 'ok' }
+      if (st.vol < P.target)
+        return { text: '波动被压到目标以下——风险“削平”了，代价是部分上行空间。波动率目标是风险旋钮，不是收益来源。', kind: 'safe' }
+      return { text: '实现波动明显高于目标——窗口估计滞后或被杠杆上限卡住。调大窗口/放宽上限再对比看看。', kind: 'warn' }
+    }
+  }
+
+  const LABS: Record<string, LabDef> = { kelly, var: varLab, voltgt }
 
   // ---------- Web Component ----------
   const STYLE = `
@@ -183,7 +698,7 @@
     .tag { margin-left: auto; font-size: 11px; color: hsl(var(--muted-foreground, 240 4% 46%)); }
     .body { display: grid; gap: 10px 18px; grid-template-columns: 1fr; margin-top: 10px; }
     @media (min-width: 720px) { .body { grid-template-columns: 250px minmax(0, 1fr); } }
-    .ctrl { display: grid; grid-template-columns: 76px minmax(0, 1fr) 56px; align-items: center; gap: 8px; }
+    .ctrl { display: grid; grid-template-columns: 76px minmax(0, 1fr) 60px; align-items: center; gap: 8px; }
     .ctrl label { font-size: 13px; color: hsl(var(--muted-foreground, 240 4% 46%)); }
     .ctrl output { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
     input[type="range"] { width: 100%; accent-color: hsl(var(--primary, 217 91% 60%)); }
@@ -191,6 +706,7 @@
     .chart-ph {
       height: 100%; display: grid; place-items: center; font-size: 12px;
       color: hsl(var(--muted-foreground, 240 4% 46%));
+      cursor: pointer;
     }
     .readout { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
     .readout b { font-weight: 600; }
@@ -206,6 +722,7 @@
   class QuantLabEl extends HTMLElement {
     private lab: LabDef | null = null
     private P: Record<string, number> = {}
+    private data: KlineData | null = null
     private els: {
       chart?: HTMLDivElement
       outputs: Record<string, HTMLOutputElement>
@@ -231,7 +748,7 @@
         <div class="head">
           <span class="badge">🧪 参数实验</span>
           <span class="name"></span>
-          <span class="tag">浏览器实时计算 · 固定种子可复现</span>
+          <span class="tag"></span>
         </div>
         <div class="body">
           <div class="controls"></div>
@@ -242,10 +759,13 @@
         </div>
         <div class="readout"></div>
         <div class="verdict"></div>
-        <div class="foot">模型推导见正文 ↑ · 破产 = ${KELLY_HANDS} 局内净值跌破 1%，蒙特卡洛模拟</div>
+        <div class="foot"></div>
       `
       root.appendChild(card)
       card.querySelector('.name')!.textContent = def.title
+      card.querySelector('.tag')!.textContent = def.tag ?? '浏览器实时计算 · 固定种子可复现'
+      card.querySelector('.axisnote')!.textContent = def.axisNote ?? ''
+      card.querySelector('.foot')!.textContent = def.foot ?? '模型推导见正文 ↑'
 
       const controls = card.querySelector('.controls')!
       for (const pd of def.params) {
@@ -261,13 +781,14 @@
         input.step = String(pd.step)
         input.value = String(pd.def)
         const out = document.createElement('output')
-        out.textContent = (pd.def * 100).toFixed(pd.dp) + '%'
+        out.textContent = pd.fmt(pd.def)
         input.setAttribute('aria-label', pd.label)
         input.addEventListener('input', () => {
           this.P[pd.key] = Number(input.value)
-          out.textContent = (Number(input.value) * 100).toFixed(pd.dp) + '%'
-          this.renderLight()
-          if (pd.key !== 'f') this.scheduleHeavy()
+          out.textContent = pd.fmt(Number(input.value))
+          if (def.needsData && !this.data) return // 数据未到，先不渲染
+          const heavy = def.heavyOn === 'all' || def.heavyOn.includes(pd.key)
+          if (heavy) this.scheduleHeavy()
           else this.renderChart()
         })
         row.append(label, input, out)
@@ -278,10 +799,17 @@
       this.els.chart = card.querySelector('.chart')!
       this.els.readout = card.querySelector('.readout')!
       this.els.verdict = card.querySelector('.verdict')!
-      card.querySelector('.axisnote')!.textContent =
-        '左轴：每局期望对数增长 g(f) · 右轴：100 局内破产概率（蒙特卡洛）'
 
       this.renderLight()
+
+      if (def.needsData) {
+        this.placeholder('📊 正在获取真实日线数据…')
+        this.fetchData()
+        // 数据失败时点占位符重试
+        this.els.chart.addEventListener('click', () => {
+          if (!this.data) void this.fetchData()
+        })
+      }
 
       const io = new IntersectionObserver(
         (es) => {
@@ -295,21 +823,38 @@
       io.observe(this)
     }
 
-    /** 便宜的更新：读数 + 判词（滑 f 时即时） */
+    private placeholder(text: string) {
+      const ph = this.els.chart?.querySelector('.chart-ph')
+      if (ph) ph.textContent = text
+    }
+
+    private async fetchData() {
+      try {
+        this.data = await loadKline()
+        this.renderLight()
+        this.renderChart()
+      } catch (e) {
+        this.data = null
+        this.placeholder(`📊 数据加载失败（${e instanceof Error ? e.message : '网络错误'}），点击重试`)
+        if (this.els.readout) this.els.readout.innerHTML = '<span>真实行情文件暂未生成，数值结论暂缺。</span>'
+      }
+    }
+
+    /** 便宜的更新：读数 + 判词 */
     private renderLight() {
       const def = this.lab!
-      const lines = def.readout(this.P)
+      const lines = def.readout(this.P, this.data)
       this.els.readout!.innerHTML = lines.map((l) => `<span>${l}</span>`).join('')
-      const v = def.verdict(this.P)
+      const v = def.verdict(this.P, this.data)
       this.els.verdict!.textContent = v.text
       this.els.verdict!.className = `verdict ${v.kind}`
     }
 
-    /** 昂贵的更新（重算 p/b 时）：去抖后重算解析曲线与破产网格 */
+    /** 昂贵的更新：去抖后整图重算 */
     private scheduleHeavy() {
       window.clearTimeout(this.heavyTimer)
       this.heavyTimer = window.setTimeout(() => {
-        this.renderChart(true)
+        this.renderChart()
       }, 160)
     }
 
@@ -324,6 +869,7 @@
         ])
         ;(core as any).use([
           (charts as any).LineChart,
+          (charts as any).BarChart,
           (comps as any).GridComponent,
           (comps as any).TooltipComponent,
           (comps as any).MarkPointComponent,
@@ -335,123 +881,17 @@
         if (ph) ph.remove()
         this.chart = (core as any).init(this.els.chart!)
         new ResizeObserver(() => this.chart?.resize()).observe(this.els.chart!)
-        this.renderChart(true)
+        this.renderChart()
       } catch {
-        const ph = this.els.chart?.querySelector('.chart-ph')
-        if (ph) ph.textContent = '📊 图表加载失败（不影响下方数值结论）'
+        this.placeholder('📊 图表加载失败（不影响下方数值结论）')
       }
     }
 
-    private renderChart(recompute = false) {
-      if (!this.chart) return
-      const def = this.lab!
-      const { p, b, f } = this.P
-      const growth = def.growthCurve(this.P)
-      const ruin = recompute ? def.ruinGrid(this.P) : (this as any)._ruinCache ?? def.ruinGrid(this.P)
-      ;(this as any)._ruinCache = ruin
-      const fs = def.fstar(this.P)
-      const gNow = f <= 0 ? 0 : p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f)
-
-      const axis = cssv('--muted-foreground', '#6b7280')
-      const split = `hsl(0 0% 50% / 0.18)`
-      const primary = cssv('--primary', '#3b82f6')
-
-      this.chart.setOption({
-        animation: false,
-        grid: { left: 46, right: 44, top: 28, bottom: 24 },
-        tooltip: {
-          trigger: 'axis',
-          formatter: (ps: any[]) => {
-            const fx = (Number(ps[0]?.axisValue) * 100).toFixed(1)
-            const rows = ps
-              .map((x) => {
-                const v = Array.isArray(x.value) ? Number(x.value[1]) : Number(x.value)
-                return `${x.marker}${x.seriesName}：${(v * 100).toFixed(2)}%`
-              })
-              .join('<br/>')
-            return `下注比例 f = ${fx}%<br/>${rows}`
-          }
-        },
-        xAxis: {
-          type: 'value',
-          min: 0,
-          max: KELLY_F_MAX,
-          axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${Math.round(v * 100)}%` },
-          axisLine: { lineStyle: { color: split } },
-          splitLine: { show: false }
-        },
-        yAxis: [
-          {
-            type: 'value',
-            name: 'g(f)/局',
-            nameTextStyle: { color: axis, fontSize: 10 },
-            axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${(v * 100).toFixed(1)}%` },
-            splitLine: { lineStyle: { color: split } }
-          },
-          {
-            type: 'value',
-            name: '破产率',
-            min: 0,
-            max: 1,
-            nameTextStyle: { color: axis, fontSize: 10 },
-            axisLabel: { color: axis, fontSize: 10, formatter: (v: number) => `${Math.round(v * 100)}%` },
-            splitLine: { show: false }
-          }
-        ],
-        series: [
-          {
-            name: '每局期望对数增长',
-            type: 'line',
-            smooth: true,
-            showSymbol: false,
-            data: growth.xs.map((x, i) => [x, growth.ys[i]]),
-            lineStyle: { color: primary, width: 2 },
-            itemStyle: { color: primary },
-            z: 3,
-            markLine: {
-              symbol: 'none',
-              silent: true,
-              lineStyle: { color: axis, type: 'dashed', width: 1 },
-              label: {
-                color: axis,
-                fontSize: 10,
-                formatter: () => `f=${(f * 100).toFixed(0)}%`,
-                position: 'insideEndTop'
-              },
-              data: [{ xAxis: f }]
-            },
-            markPoint:
-              fs > 0.001
-                ? {
-                    symbolSize: 42,
-                    itemStyle: { color: primary },
-                    label: { fontSize: 9, color: '#fff', formatter: () => `f* ${(fs * 100).toFixed(0)}%` },
-                    data: [{ coord: [fs, p * Math.log(1 + fs * b) + (1 - p) * Math.log(1 - fs)] }]
-                  }
-                : { data: [] }
-          },
-          {
-            name: '100 局内破产概率',
-            type: 'line',
-            yAxisIndex: 1,
-            showSymbol: false,
-            step: 'middle',
-            data: ruin.xs.map((x, i) => [x, ruin.ys[i]]),
-            lineStyle: { color: '#e5484d', width: 1.5, type: 'dashed' },
-            itemStyle: { color: '#e5484d' },
-            areaStyle: { color: 'rgba(229,72,77,0.08)' },
-            z: 2
-          },
-          {
-            name: '当前下注',
-            type: 'scatter',
-            symbolSize: 9,
-            data: [[f, gNow]],
-            itemStyle: { color: primary, borderColor: '#fff', borderWidth: 1.5 },
-            z: 5
-          }
-        ]
-      })
+    private renderChart() {
+      if (!this.chart || !this.lab) return
+      const def = this.lab
+      if (def.needsData && !this.data) return
+      this.chart.setOption(def.chart(this.P, this.data), { notMerge: true })
     }
   }
 
