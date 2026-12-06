@@ -1,0 +1,319 @@
+{
+  "seed": 20261206,
+  "alpha_level": 0.05,
+  "null_by_clusters": [
+    {
+      "G": 4,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 600,
+      "n_assignments": 6,
+      "ri_reject": 0.0,
+      "naive_reject": 0.4716666666666667,
+      "cluster_t_reject": 0.035,
+      "min_p": 0.16666666666666666
+    },
+    {
+      "G": 6,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 600,
+      "n_assignments": 20,
+      "ri_reject": 0.0,
+      "naive_reject": 0.4633333333333333,
+      "cluster_t_reject": 0.06666666666666667,
+      "min_p": 0.05
+    },
+    {
+      "G": 8,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 600,
+      "n_assignments": 70,
+      "ri_reject": 0.02666666666666667,
+      "naive_reject": 0.475,
+      "cluster_t_reject": 0.056666666666666664,
+      "min_p": 0.014285714285714285
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 600,
+      "n_assignments": 924,
+      "ri_reject": 0.03833333333333333,
+      "naive_reject": 0.41333333333333333,
+      "cluster_t_reject": 0.04,
+      "min_p": 0.0010822510822510823
+    }
+  ],
+  "cluster_variance_scan": [
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.0,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.05,
+      "naive_reject": 0.05,
+      "cluster_t_reject": 0.058,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.3,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.054,
+      "naive_reject": 0.176,
+      "cluster_t_reject": 0.048,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.6,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.06,
+      "naive_reject": 0.376,
+      "cluster_t_reject": 0.06,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.9,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.064,
+      "naive_reject": 0.442,
+      "cluster_t_reject": 0.06,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 1.2,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.032,
+      "naive_reject": 0.522,
+      "cluster_t_reject": 0.032,
+      "min_p": 0.0010822510822510823
+    }
+  ],
+  "power_scan": [
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 0.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.062,
+      "naive_reject": 0.422,
+      "cluster_t_reject": 0.06,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 0.6,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.196,
+      "naive_reject": 0.69,
+      "cluster_t_reject": 0.196,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 1.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.436,
+      "naive_reject": 0.884,
+      "cluster_t_reject": 0.434,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 1.4,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.73,
+      "naive_reject": 0.98,
+      "cluster_t_reject": 0.736,
+      "min_p": 0.0010822510822510823
+    },
+    {
+      "G": 12,
+      "m": 12,
+      "sigma_alpha": 0.8,
+      "tau": 2.0,
+      "hetero": false,
+      "reps": 500,
+      "n_assignments": 924,
+      "ri_reject": 0.966,
+      "naive_reject": 1.0,
+      "cluster_t_reject": 0.968,
+      "min_p": 0.0010822510822510823
+    }
+  ],
+  "granularity": [
+    {
+      "G": 4,
+      "assignments": 6,
+      "min_p": 0.16666666666666666,
+      "can_reject_5pct": false
+    },
+    {
+      "G": 6,
+      "assignments": 20,
+      "min_p": 0.05,
+      "can_reject_5pct": true
+    },
+    {
+      "G": 8,
+      "assignments": 70,
+      "min_p": 0.014285714285714285,
+      "can_reject_5pct": true
+    },
+    {
+      "G": 10,
+      "assignments": 252,
+      "min_p": 0.003968253968253968,
+      "can_reject_5pct": true
+    },
+    {
+      "G": 12,
+      "assignments": 924,
+      "min_p": 0.0010822510822510823,
+      "can_reject_5pct": true
+    },
+    {
+      "G": 14,
+      "assignments": 3432,
+      "min_p": 0.0002913752913752914,
+      "can_reject_5pct": true
+    },
+    {
+      "G": 16,
+      "assignments": 12870,
+      "min_p": 7.77000777000777e-05,
+      "can_reject_5pct": true
+    }
+  ],
+  "heterogeneous_effects": {
+    "design": "2 个聚类 +tau*(G-2)/2，10 个聚类 -tau，总体均值恰为 0",
+    "rows": [
+      {
+        "G": 12,
+        "m": 12,
+        "sigma_alpha": 0.8,
+        "tau": 0.0,
+        "hetero": true,
+        "reps": 500,
+        "n_assignments": 924,
+        "ri_reject": 0.042,
+        "naive_reject": 0.414,
+        "cluster_t_reject": 0.04,
+        "min_p": 0.0010822510822510823
+      },
+      {
+        "G": 12,
+        "m": 12,
+        "sigma_alpha": 0.8,
+        "tau": 0.4,
+        "hetero": true,
+        "reps": 500,
+        "n_assignments": 924,
+        "ri_reject": 0.048,
+        "naive_reject": 0.458,
+        "cluster_t_reject": 0.048,
+        "min_p": 0.0010822510822510823
+      },
+      {
+        "G": 12,
+        "m": 12,
+        "sigma_alpha": 0.8,
+        "tau": 0.8,
+        "hetero": true,
+        "reps": 500,
+        "n_assignments": 924,
+        "ri_reject": 0.082,
+        "naive_reject": 0.458,
+        "cluster_t_reject": 0.078,
+        "min_p": 0.0010822510822510823
+      },
+      {
+        "G": 12,
+        "m": 12,
+        "sigma_alpha": 0.8,
+        "tau": 1.2,
+        "hetero": true,
+        "reps": 500,
+        "n_assignments": 924,
+        "ri_reject": 0.114,
+        "naive_reject": 0.424,
+        "cluster_t_reject": 0.116,
+        "min_p": 0.0010822510822510823
+      },
+      {
+        "G": 12,
+        "m": 12,
+        "sigma_alpha": 0.8,
+        "tau": 1.6,
+        "hetero": true,
+        "reps": 500,
+        "n_assignments": 924,
+        "ri_reject": 0.188,
+        "naive_reject": 0.434,
+        "cluster_t_reject": 0.186,
+        "min_p": 0.0010822510822510823
+      },
+      {
+        "G": 12,
+        "m": 12,
+        "sigma_alpha": 0.8,
+        "tau": 2.0,
+        "hetero": true,
+        "reps": 500,
+        "n_assignments": 924,
+        "ri_reject": 0.204,
+        "naive_reject": 0.434,
+        "cluster_t_reject": 0.202,
+        "min_p": 0.0010822510822510823
+      }
+    ]
+  }
+}
