@@ -14,7 +14,9 @@ thumbnail: /images/kalman-filter-state-space/fig01.png
 
 在量化交易中，我们每天盯着的收益率数据本质上是一个「被污染的信号」。
 
-$$y_t = \theta_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, \sigma^2_\varepsilon)$$
+$$
+y_t = \theta_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, \sigma^2_\varepsilon)
+$$
 
 其中 $y_t$ 是观测值（你看到的收益率），$\theta_t$ 才是你想知道的真信号（比如真实的波动率、真实的因子暴露），$\varepsilon_t$ 是不可观测的噪声。
 
@@ -34,10 +36,16 @@ $$y_t = \theta_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, \sigma
 状态空间模型由两个方程组成：
 
 **观测方程（Observation Equation）**
-$$y_t = H x_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, R)$$
+
+$$
+y_t = H x_t + \varepsilon_t, \quad \varepsilon_t \sim \mathcal{N}(0, R)
+$$
 
 **状态方程（State Transition Equation）**
-$$x_t = F x_t + \eta_t, \quad \eta_t \sim \mathcal{N}(0, Q)$$
+
+$$
+x_t = F x_t + \eta_t, \quad \eta_t \sim \mathcal{N}(0, Q)
+$$
 
 其中 $x_t$ 是隐藏状态（我们想估计的真信号），$F$ 是状态转移矩阵，$H$ 是观测矩阵，$Q$ 是过程噪声协方差，$R$ 是观测噪声协方差。
 
@@ -45,14 +53,27 @@ $$x_t = F x_t + \eta_t, \quad \eta_t \sim \mathcal{N}(0, Q)$$
 
 ### 预测步（Predict）
 
-$$\hat{x}_{t|t-1} = F \hat{x}_{t-1|t-1}$$
-$$P_{t|t-1} = F P_{t-1|t-1} F^\top + Q$$
+$$
+\hat{x}_{t|t-1} = F \hat{x}_{t-1|t-1}
+$$
+
+$$
+P_{t|t-1} = F P_{t-1|t-1} F^\top + Q
+$$
 
 ### 更新步（Update）
 
-$$K_t = P_{t|t-1} H^\top (H P_{t|t-1} H^\top + R)^{-1}$$
-$$\hat{x}_{t|t} = \hat{x}_{t|t-1} + K_t (y_t - H \hat{x}_{t|t-1})$$
-$$P_{t|t} = (I - K_t H) P_{t|t-1}$$
+$$
+K_t = P_{t|t-1} H^\top (H P_{t|t-1} H^\top + R)^{-1}
+$$
+
+$$
+\hat{x}_{t|t} = \hat{x}_{t|t-1} + K_t (y_t - H \hat{x}_{t|t-1})
+$$
+
+$$
+P_{t|t} = (I - K_t H) P_{t|t-1}
+$$
 
 $K_t$ 就是卡尔曼增益——它决定了新观测应该给多少权重。**当观测噪声小时 $K_t \to 1$，信任观测；当过程噪声大时 $K_t \to 0$，信任模型预测。** 这正是自适应权重的数学本质。
 
@@ -64,7 +85,9 @@ $K_t$ 就是卡尔曼增益——它决定了新观测应该给多少权重。**
 
 假设我们有 500 个日度收益率数据，其中真实的波动率 $\theta_t$ 遵循一个均值回复过程：
 
-$$\theta_t = \mu_\theta + \phi (\theta_{t-1} - \mu_\theta) + \eta_t, \quad \eta_t \sim \mathcal{N}(0, q^2)$$
+$$
+\theta_t = \mu_\theta + \phi (\theta_{t-1} - \mu_\theta) + \eta_t, \quad \eta_t \sim \mathcal{N}(0, q^2)
+$$
 
 我们观测到的收益率 $y_t \sim \mathcal{N}(0, \theta_t^2)$，即收益率的标准差就是真实波动率。
 
@@ -174,9 +197,13 @@ KF 残差分布更集中、尾部更薄，说明估计误差更小、更稳定�
 
 多因子模型中，因子暴露 $\beta_t$ 被认为是时变的：
 
-$$r_t = \beta_t^\top f_t + \varepsilon_t$$
+$$
+r_t = \beta_t^\top f_t + \varepsilon_t
+$$
 
-$$\beta_t = \beta_{t-1} + \eta_t, \quad \eta_t \sim \mathcal{N}(0, Q)$$
+$$
+\beta_t = \beta_{t-1} + \eta_t, \quad \eta_t \sim \mathcal{N}(0, Q)
+$$
 
 这是一个随机游走状态转移模型。我们用卡尔曼滤波跟踪每个因子的动态暴露。
 

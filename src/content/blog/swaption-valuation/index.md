@@ -29,7 +29,9 @@ Swaption（互换期权）是利率市场里交易量最大的期权之一。它
 
 在扁平曲线下，任意时刻 $t$ 的贴现因子 $P(0,t)=e^{-rt}$，**远期年金**（annuity，支付间隔相对 $T_e$）闭式为：
 
-$$A = \sum_{i=1}^{10} \tau \cdot e^{-r\,\tau_i},\qquad \tau_i=0.5,1.0,\dots,5.0$$
+$$
+A = \sum_{i=1}^{10} \tau \cdot e^{-r\,\tau_i},\qquad \tau_i=0.5,1.0,\dots,5.0
+$$
 
 代入 $r=2\%$ 得 $A\approx 4.734$，期权到期日贴现 $P(0,T_e)=e^{-0.02\times5}\approx 0.9048$。远期平价互换利率 $F=(1-e^{-r\cdot 10})/A\approx 2.01\%$。
 
@@ -37,17 +39,23 @@ $$A = \sum_{i=1}^{10} \tau \cdot e^{-r\,\tau_i},\qquad \tau_i=0.5,1.0,\dots,5.0$
 
 到期日 $T_e$ 时，标的互换的**平价互换利率**（使互换现值为零的固定端利率）由贴现因子决定：
 
-$$S(T_e)=\frac{1-P(T_e,T_n)}{\sum_{i=1}^{n}\tau_i\,P(T_e,T_i)}=\frac{1-P(T_e,T_n)}{A(T_e)}$$
+$$
+S(T_e)=\frac{1-P(T_e,T_n)}{\sum_{i=1}^{n}\tau_i\,P(T_e,T_i)}=\frac{1-P(T_e,T_n)}{A(T_e)}
+$$
 
 其中 $P(T_e,T_i)=P(0,T_i)/P(0,T_e)$。扁平曲线下 $S(T_e)$ 的分布围绕 $2\%$ 波动（由利率路径的随机性驱动）。
 
 Payer swaption 的到期 payoff（每单位面值）：
 
-$$\text{payoff} = \max\big(0,\; S(T_e)-K\big)\cdot A(T_e)$$
+$$
+\text{payoff} = \max\big(0,\; S(T_e)-K\big)\cdot A(T_e)
+$$
 
 期权现值（风险中性期望，用 Hull-White 全路径模拟 $r_t$ 后 pathwise 贴现）：
 
-$$PV = \mathbb{E}\!\left[\,P(0,T_e)\cdot \text{payoff}\,\right]$$
+$$
+PV = \mathbb{E}\!\left[\,P(0,T_e)\cdot \text{payoff}\,\right]
+$$
 
 完整估值代码（确定性随机冲击，保证各图互相一致、可复现）：
 
@@ -140,7 +148,9 @@ print(f"拟合 HW 扩散 σ_HW = {sigma_fit*100:.2f}%")
 
 前文说扁平曲线下 $S(T_e)$ 的理论均值约为 $2\%$。在 $P(0,t)=e^{-rt}$ 的扁平曲线里，互换平价条件给出**远期**平价利率：
 
-$$S = \frac{1-P(T_e,T_n)}{A(T_e)} = \frac{1-e^{-r\cdot n}}{\sum_{i=1}^{n}\tau_i\,e^{-r\cdot \tau_i}}$$
+$$
+S = \frac{1-P(T_e,T_n)}{A(T_e)} = \frac{1-e^{-r\cdot n}}{\sum_{i=1}^{n}\tau_i\,e^{-r\cdot \tau_i}}
+$$
 
 注意分母是**远期年金**（支付时刻相对 $T_e$ 的 $\tau_i=0.5,1.0,\dots,5.0$），不是绝对时刻。代入 $\tau=0.5, n=10, r=2\%$：分子 $1-e^{-0.2}=0.1813$，分母 $\sum_{i}0.5\,e^{-0.02\cdot 0.5 i}=4.735$，比值 $S\approx 2.01\%$。蒙特卡洛路径实际得到的中位数 **$2.0186\%$** 正落在这个理论值上——比即期利率 $2\%$ 略高约 2bp，源于**半年付息的凸性**（离散付息让 par rate 略高于连续即期利率）。这个细节提醒：**par swap rate 与即期利率的等号只在连续复利、按年付息的简化约定下成立，实盘要看付息频率**。本文校准用的 $K=2\%$ 与真实远期 $2.0186\%$ 仅差不到 2bp，对 ATM 价与 $\sigma_{HW}$ 拟合的影响可忽略。
 
@@ -148,7 +158,9 @@ $$S = \frac{1-P(T_e,T_n)}{A(T_e)} = \frac{1-e^{-r\cdot n}}{\sum_{i=1}^{n}\tau_i\
 
 Payer swaption 的买方有权「付固定、收浮动」——赌利率上行。对称的 **receiver swaption** 买方有权「收固定、付浮动」——赌利率下行。两者 payoff 互为镜像：
 
-$$\text{Receiver PV} = A\cdot\big[\,K\cdot N(-d_2) - S\cdot N(-d_1)\,\big]$$
+$$
+\text{Receiver PV} = A\cdot\big[\,K\cdot N(-d_2) - S\cdot N(-d_1)\,\big]
+$$
 
 且在 Black 框架下，payer 与 receiver 的 ATM 价之和恒等于远期互换的远期价值（零），即 $PV_{payer}(K=S)\approx PV_{receiver}(K=S)$ 且二者关于 $K=S$ 对称。本文只做了 payer，但 receiver 的代码只需把 `np.maximum(S_Te - K, 0)` 换成 `np.maximum(K - S_Te, 0)` 即可，校准逻辑完全复用。
 

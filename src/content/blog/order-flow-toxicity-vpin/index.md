@@ -70,7 +70,9 @@ def build_volume_bars(trade_price, trade_vol, target_vol):
 
 对每根成交量柱，定义订单流不平衡的绝对量：
 
-$$VPIN_n = \frac{1}{n}\sum_{i=t-n+1}^{t} \frac{|V_{buy}^i - V_{sell}^i|}{V_{bar}^i} \in [0, 1]$$
+$$
+VPIN_n = \frac{1}{n}\sum_{i=t-n+1}^{t} \frac{|V_{buy}^i - V_{sell}^i|}{V_{bar}^i} \in [0, 1]
+$$
 
 - 分子 $|V_{buy}-V_{sell}|$ 是这根柱里"无法被对手方抵消"的单向成交量——正是逆向选择的载体；
 - 除以 $V_{bar}$ 做了归一，所以 VPIN 落在 0（买卖完全均衡）到 1（一根柱全是单边）之间；
