@@ -1,0 +1,249 @@
+{
+  "meta": {
+    "seed": 20261206,
+    "alpha": 0.05,
+    "test": "energy distance U-statistic, Euclidean"
+  },
+  "scenarios_1d": [
+    {
+      "scenario": "h0",
+      "n": 200,
+      "reps": 200,
+      "ed_permutation_power": 0.075,
+      "ed_normal_approx_power": 0.08,
+      "welch_power": 0.075,
+      "ks_power": 0.045,
+      "ed_stat_mean": 0.00022767089453008704,
+      "perm_null_mean": 1.9339135443815044e-05
+    },
+    {
+      "scenario": "mean",
+      "n": 200,
+      "reps": 200,
+      "ed_permutation_power": 0.99,
+      "ed_normal_approx_power": 0.99,
+      "welch_power": 0.995,
+      "ks_power": 0.985,
+      "ed_stat_mean": 0.13701542333486091,
+      "perm_null_mean": -4.7077432487098567e-05
+    },
+    {
+      "scenario": "var",
+      "n": 200,
+      "reps": 200,
+      "ed_permutation_power": 0.925,
+      "ed_normal_approx_power": 0.95,
+      "welch_power": 0.05,
+      "ks_power": 0.6,
+      "ed_stat_mean": 0.05621503229698091,
+      "perm_null_mean": -0.00016549924947019347
+    },
+    {
+      "scenario": "shape",
+      "n": 200,
+      "reps": 200,
+      "ed_permutation_power": 0.265,
+      "ed_normal_approx_power": 0.31,
+      "welch_power": 0.05,
+      "ks_power": 0.26,
+      "ed_stat_mean": 0.012096675833945527,
+      "perm_null_mean": 1.2741993378495382e-05
+    },
+    {
+      "scenario": "tail",
+      "n": 200,
+      "reps": 200,
+      "ed_permutation_power": 0.75,
+      "ed_normal_approx_power": 0.79,
+      "welch_power": 0.04,
+      "ks_power": 0.535,
+      "ed_stat_mean": 0.02616197965765528,
+      "perm_null_mean": -2.388467195061179e-05
+    }
+  ],
+  "null_size_by_n": [
+    {
+      "n": 20,
+      "reps": 200,
+      "ed_permutation_size": 0.045,
+      "ed_normal_approx_size": 0.05,
+      "welch_size": 0.05,
+      "ks_size": 0.045,
+      "p_below_0_1": 0.09,
+      "p_below_0_5": 0.48
+    },
+    {
+      "n": 50,
+      "reps": 200,
+      "ed_permutation_size": 0.045,
+      "ed_normal_approx_size": 0.045,
+      "welch_size": 0.04,
+      "ks_size": 0.05,
+      "p_below_0_1": 0.095,
+      "p_below_0_5": 0.51
+    }
+  ],
+  "high_dim": [
+    {
+      "dim": 1,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 1.0,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.5210038730817732,
+      "cross_distance_cv": 0.6713278184800638
+    },
+    {
+      "dim": 2,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 1.0,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.2629259023623929,
+      "cross_distance_cv": 0.49588926798922295
+    },
+    {
+      "dim": 5,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 1.0,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.1078838414784382,
+      "cross_distance_cv": 0.3187875090774001
+    },
+    {
+      "dim": 10,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 1.0,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.0546995067879796,
+      "cross_distance_cv": 0.22493788778643808
+    },
+    {
+      "dim": 25,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 1.0,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.0218089650922624,
+      "cross_distance_cv": 0.1415348789297953
+    },
+    {
+      "dim": 50,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 0.99,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.0116470971508011,
+      "cross_distance_cv": 0.10009712602161507
+    },
+    {
+      "dim": 100,
+      "reps": 100,
+      "delta_l2": 1.5,
+      "ed_power": 0.86,
+      "welch_oracle_coord_power": 1.0,
+      "cross_over_within_dist": 1.0055676360540107,
+      "cross_distance_cv": 0.0705474900420069
+    }
+  ],
+  "correlation": [
+    {
+      "rho": 0.0,
+      "reps": 150,
+      "ed_power": 0.06,
+      "marginal_welch_power": 0.05333333333333334
+    },
+    {
+      "rho": 0.3,
+      "reps": 150,
+      "ed_power": 0.47333333333333333,
+      "marginal_welch_power": 0.05333333333333334
+    },
+    {
+      "rho": 0.6,
+      "reps": 150,
+      "ed_power": 1.0,
+      "marginal_welch_power": 0.07333333333333333
+    },
+    {
+      "rho": 0.9,
+      "reps": 150,
+      "ed_power": 1.0,
+      "marginal_welch_power": 0.04
+    }
+  ],
+  "sample_size": [
+    {
+      "n": 25,
+      "scenario": "shape",
+      "reps": 100,
+      "ed_power": 0.03,
+      "ks_power": 0.03
+    },
+    {
+      "n": 25,
+      "scenario": "tail",
+      "reps": 100,
+      "ed_power": 0.1,
+      "ks_power": 0.08
+    },
+    {
+      "n": 50,
+      "scenario": "shape",
+      "reps": 100,
+      "ed_power": 0.05,
+      "ks_power": 0.05
+    },
+    {
+      "n": 50,
+      "scenario": "tail",
+      "reps": 100,
+      "ed_power": 0.17,
+      "ks_power": 0.14
+    },
+    {
+      "n": 100,
+      "scenario": "shape",
+      "reps": 100,
+      "ed_power": 0.07,
+      "ks_power": 0.07
+    },
+    {
+      "n": 100,
+      "scenario": "tail",
+      "reps": 100,
+      "ed_power": 0.28,
+      "ks_power": 0.14
+    },
+    {
+      "n": 200,
+      "scenario": "shape",
+      "reps": 100,
+      "ed_power": 0.33,
+      "ks_power": 0.24
+    },
+    {
+      "n": 200,
+      "scenario": "tail",
+      "reps": 100,
+      "ed_power": 0.77,
+      "ks_power": 0.54
+    },
+    {
+      "n": 400,
+      "scenario": "shape",
+      "reps": 100,
+      "ed_power": 0.55,
+      "ks_power": 0.55
+    },
+    {
+      "n": 400,
+      "scenario": "tail",
+      "reps": 100,
+      "ed_power": 0.97,
+      "ks_power": 0.88
+    }
+  ]
+}
