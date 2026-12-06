@@ -1,0 +1,303 @@
+{
+  "seed": 20261206,
+  "theta_scan": {
+    "p": 200,
+    "n": 400,
+    "c": 0.5,
+    "reps": 260,
+    "critical": 0.7071067811865476,
+    "edge": 2.914213562373095,
+    "rows": [
+      {
+        "theta": 0.0,
+        "lambda_mean": 2.8600280105867157,
+        "lambda_sd": 0.05391230146803525,
+        "overlap_mean": 0.0048163028175571745,
+        "overlap_sd": 0.007222722831782224,
+        "detect_rate": 0.16538461538461538,
+        "lambda_theory": 2.914213562373095,
+        "overlap_theory": 0.0
+      },
+      {
+        "theta": 0.3,
+        "lambda_mean": 2.86710343741798,
+        "lambda_sd": 0.054374269917181826,
+        "overlap_mean": 0.0184286021476674,
+        "overlap_sd": 0.021652804514004986,
+        "detect_rate": 0.2153846153846154,
+        "lambda_theory": 2.914213562373095,
+        "overlap_theory": 0.0
+      },
+      {
+        "theta": 0.5,
+        "lambda_mean": 2.877131449757944,
+        "lambda_sd": 0.05229370982271775,
+        "overlap_mean": 0.04162554859791706,
+        "overlap_sd": 0.053541526180202685,
+        "detect_rate": 0.24615384615384617,
+        "lambda_theory": 2.914213562373095,
+        "overlap_theory": 0.0
+      },
+      {
+        "theta": 0.65,
+        "lambda_mean": 2.8926535304894383,
+        "lambda_sd": 0.06119253835168089,
+        "overlap_mean": 0.08647190018876487,
+        "overlap_sd": 0.08134001821012256,
+        "detect_rate": 0.3230769230769231,
+        "lambda_theory": 2.914213562373095,
+        "overlap_theory": 0.0
+      },
+      {
+        "theta": 0.7071,
+        "lambda_mean": 2.9049283149466727,
+        "lambda_sd": 0.06281961518015824,
+        "overlap_mean": 0.11455577025288571,
+        "overlap_sd": 0.09987556140046516,
+        "detect_rate": 0.39615384615384613,
+        "lambda_theory": 2.914213562373095,
+        "overlap_theory": 0.0
+      },
+      {
+        "theta": 0.8,
+        "lambda_mean": 2.9272480009546817,
+        "lambda_sd": 0.07731582291113838,
+        "overlap_mean": 0.16771911779837667,
+        "overlap_sd": 0.1282757804415239,
+        "detect_rate": 0.5230769230769231,
+        "lambda_theory": 2.9250000000000003,
+        "overlap_theory": 0.1346153846153847
+      },
+      {
+        "theta": 1.0,
+        "lambda_mean": 3.009692276896099,
+        "lambda_sd": 0.09302416328830908,
+        "overlap_mean": 0.32250684315751627,
+        "overlap_sd": 0.1283280709471165,
+        "detect_rate": 0.85,
+        "lambda_theory": 3.0,
+        "overlap_theory": 0.3333333333333333
+      },
+      {
+        "theta": 1.5,
+        "lambda_mean": 3.3557002031899366,
+        "lambda_sd": 0.16025769168414677,
+        "overlap_mean": 0.5866991858947933,
+        "overlap_sd": 0.06278914390740255,
+        "detect_rate": 1.0,
+        "lambda_theory": 3.333333333333333,
+        "overlap_theory": 0.5833333333333334
+      },
+      {
+        "theta": 2.5,
+        "lambda_mean": 4.186203952053641,
+        "lambda_sd": 0.23027506448692867,
+        "overlap_mean": 0.7635175957285893,
+        "overlap_sd": 0.032032482352919785,
+        "detect_rate": 1.0,
+        "lambda_theory": 4.2,
+        "overlap_theory": 0.7666666666666667
+      }
+    ]
+  },
+  "c_scan": {
+    "theta": 1.0,
+    "reps": 220,
+    "rows": [
+      {
+        "c": 0.16,
+        "n": 1250,
+        "lambda_mean": 2.3099451858297897,
+        "lambda_sd": 0.07021192590389545,
+        "overlap_mean": 0.7214385571922624,
+        "overlap_sd": 0.03569741189676907,
+        "detect_rate": 1.0,
+        "lambda_theory": 2.32,
+        "overlap_theory": 0.7241379310344828
+      },
+      {
+        "c": 0.25,
+        "n": 800,
+        "lambda_mean": 2.4956783739342563,
+        "lambda_sd": 0.08678773250892034,
+        "overlap_mean": 0.5940615881345671,
+        "overlap_sd": 0.0639636884610511,
+        "detect_rate": 1.0,
+        "lambda_theory": 2.5,
+        "overlap_theory": 0.6
+      },
+      {
+        "c": 0.49,
+        "n": 408,
+        "lambda_mean": 2.9759228235989874,
+        "lambda_sd": 0.09688057037662508,
+        "overlap_mean": 0.3224501120774107,
+        "overlap_sd": 0.13587752828407584,
+        "detect_rate": 0.8,
+        "lambda_theory": 2.98,
+        "overlap_theory": 0.3422818791946309
+      },
+      {
+        "c": 1.0,
+        "n": 200,
+        "lambda_mean": 3.999273773296814,
+        "lambda_sd": 0.1124088568235013,
+        "overlap_mean": 0.12372496497312627,
+        "overlap_sd": 0.09663610322572995,
+        "detect_rate": 0.5,
+        "lambda_theory": 4.0,
+        "overlap_theory": 0.0
+      },
+      {
+        "c": 2.25,
+        "n": 89,
+        "lambda_mean": 6.118082265697424,
+        "lambda_sd": 0.21618747213112607,
+        "overlap_mean": 0.047504090474062836,
+        "overlap_sd": 0.05333583826915318,
+        "detect_rate": 0.2545454545454545,
+        "lambda_theory": 6.25,
+        "overlap_theory": 0.0
+      },
+      {
+        "c": 4.0,
+        "n": 50,
+        "lambda_mean": 8.737252447076981,
+        "lambda_sd": 0.3380017616685533,
+        "overlap_mean": 0.029135244976709787,
+        "overlap_sd": 0.03576116259191623,
+        "detect_rate": 0.22272727272727272,
+        "lambda_theory": 9.0,
+        "overlap_theory": 0.0
+      }
+    ]
+  },
+  "subcritical_trap": {
+    "p": 200,
+    "n": 400,
+    "c": 0.5,
+    "reps": 700,
+    "theta": 0.3535533905932738,
+    "true_max_eig": 1.3535533905932737,
+    "mp_edge": 2.914213562373095,
+    "lambda_mean": 2.8691483565665328,
+    "lambda_sd": 0.05262432672637304,
+    "overlap_mean": 0.02070525825857366,
+    "overlap_sd": 0.02717475358377108,
+    "detect_rate": 0.18571428571428572
+  },
+  "sample_size_rescue": {
+    "p": 200,
+    "theta": 0.8,
+    "threshold_c": 0.6400000000000001,
+    "reps": 220,
+    "rows": [
+      {
+        "n": 100,
+        "c": 2.0,
+        "lambda_mean": 5.68706905261869,
+        "lambda_sd": 0.16411826541305788,
+        "overlap_mean": 0.03391811930256643,
+        "overlap_sd": 0.04263495011044256,
+        "detect_rate": 0.17727272727272728,
+        "lambda_theory": 5.82842712474619,
+        "overlap_theory": 0.0
+      },
+      {
+        "n": 150,
+        "c": 1.3333333333333333,
+        "lambda_mean": 4.564445680516378,
+        "lambda_sd": 0.13214122554459629,
+        "overlap_mean": 0.04572364974754026,
+        "overlap_sd": 0.05428127598630151,
+        "detect_rate": 0.2409090909090909,
+        "lambda_theory": 4.642734410091836,
+        "overlap_theory": 0.0
+      },
+      {
+        "n": 200,
+        "c": 1.0,
+        "lambda_mean": 3.9476056030174895,
+        "lambda_sd": 0.09932541990745238,
+        "overlap_mean": 0.06173519651886375,
+        "overlap_sd": 0.06054027003116866,
+        "detect_rate": 0.2681818181818182,
+        "lambda_theory": 4.0,
+        "overlap_theory": 0.0
+      },
+      {
+        "n": 320,
+        "c": 0.625,
+        "lambda_mean": 3.1969251829487018,
+        "lambda_sd": 0.0802788399956465,
+        "overlap_mean": 0.12415145942563949,
+        "overlap_sd": 0.09628886992759912,
+        "detect_rate": 0.39090909090909093,
+        "lambda_theory": 3.2062500000000003,
+        "overlap_theory": 0.01315789473684223
+      },
+      {
+        "n": 600,
+        "c": 0.3333333333333333,
+        "lambda_mean": 2.551045017445933,
+        "lambda_sd": 0.07252009630809066,
+        "overlap_mean": 0.3114371036807148,
+        "overlap_sd": 0.12750287929324342,
+        "detect_rate": 0.7909090909090909,
+        "lambda_theory": 2.55,
+        "overlap_theory": 0.33823529411764724
+      },
+      {
+        "n": 1600,
+        "c": 0.125,
+        "lambda_mean": 2.076423735959014,
+        "lambda_sd": 0.05817239686296228,
+        "overlap_mean": 0.6921085968394408,
+        "overlap_sd": 0.04063790924815802,
+        "detect_rate": 1.0,
+        "lambda_theory": 2.0812500000000003,
+        "overlap_theory": 0.6959459459459459
+      }
+    ]
+  },
+  "hedge_consequence": {
+    "p": 200,
+    "n_train": 600,
+    "n_val": 600,
+    "reps": 160,
+    "rows": [
+      {
+        "theta": 0.4,
+        "c": 0.3333333333333333,
+        "critical": 0.5773502691896257,
+        "oracle_reduction": 1.0031982768729413,
+        "estimated_reduction": 0.05695390282089553,
+        "random_reduction": 0.0033871130523648848
+      },
+      {
+        "theta": 0.8,
+        "c": 0.3333333333333333,
+        "critical": 0.5773502691896257,
+        "oracle_reduction": 1.0003355327241876,
+        "estimated_reduction": 0.45261572820240376,
+        "random_reduction": 0.00705495733590069
+      },
+      {
+        "theta": 1.2,
+        "c": 0.3333333333333333,
+        "critical": 0.5773502691896257,
+        "oracle_reduction": 1.0002823927952424,
+        "estimated_reduction": 0.7662900948367957,
+        "random_reduction": 0.00991677412911824
+      },
+      {
+        "theta": 2.0,
+        "c": 0.3333333333333333,
+        "critical": 0.5773502691896257,
+        "oracle_reduction": 0.9967310778664265,
+        "estimated_reduction": 0.915814734491461,
+        "random_reduction": 0.014117236479062614
+      }
+    ]
+  }
+}
