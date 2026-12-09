@@ -1,0 +1,85 @@
+{
+  "exp1_linear": {
+    "within_abs_corr": 0.439018201,
+    "cross_abs_corr": 0.0791800658,
+    "ari_spectral": 1.0,
+    "ari_spearman_spectral": 1.0,
+    "ari_pca_kmeans": 0.5279224277,
+    "ari_raw_kmeans": 0.5527318933,
+    "eig": [
+      0.0,
+      0.399031636,
+      0.5314708754,
+      0.9985766882,
+      1.0039151697
+    ],
+    "eigengap": 0.1324392394
+  },
+  "exp2_volatility": {
+    "within_raw_corr": 0.110143228,
+    "cross_raw_corr": 0.0312423033,
+    "within_abs_corr": 0.3395660345,
+    "cross_abs_corr": 0.024183412,
+    "ari_raw_corr": 0.3755458515,
+    "ari_abs_corr": 1.0,
+    "ari_spearman_abs": 1.0,
+    "ari_kmeans_abs": 0.5417515275
+  },
+  "exp3_signs": {
+    "within_raw_corr": 0.0290903786,
+    "cross_raw_corr": 0.0004163513,
+    "within_abs_corr": 0.6326294569,
+    "cross_abs_corr": 0.0309598832,
+    "ks": [
+      3,
+      5,
+      10,
+      20,
+      40
+    ],
+    "knn_ari": [
+      0.7150259067,
+      0.4276985743,
+      0.8700696056,
+      1.0,
+      1.0
+    ],
+    "knn_components": [
+      3,
+      3,
+      3,
+      1,
+      1
+    ],
+    "full_ari": 1.0
+  },
+  "exp4_contamination": {
+    "clean_within": 0.446733973,
+    "clean_cross": 0.0645274206,
+    "dirty_within": 0.7330854016,
+    "dirty_cross": 0.5470878675,
+    "wins_within": 0.5499179963,
+    "wins_cross": 0.2364221315,
+    "ari_clean": 1.0,
+    "ari_dirty": 0.4802784223,
+    "ari_wins": 1.0,
+    "ari_vs_clean": 0.4802784223,
+    "n_jump_days": 26
+  },
+  "exp5_split": {
+    "rho_0.06": {
+      "ari_first": 0.2436194896,
+      "ari_second": 0.2154428782,
+      "ari_half_vs_half": 0.0564925411,
+      "eigengap_first": 0.0249352013,
+      "eigengap_second": 0.0259526369
+    },
+    "rho_0.60": {
+      "ari_first": 1.0,
+      "ari_second": 1.0,
+      "ari_half_vs_half": 1.0,
+      "eigengap_first": 0.0206352411,
+      "eigengap_second": 0.0532292875
+    }
+  }
+}
