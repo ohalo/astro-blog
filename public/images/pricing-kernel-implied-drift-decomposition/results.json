@@ -1,0 +1,94 @@
+{
+  "exp1_decomposition": {
+    "risk_neutral_drift": 0.009999999999999998,
+    "eta_true": 0.35,
+    "physical_drift": 0.07999999999999999,
+    "risk_premium": 0.06999999999999999,
+    "gap_pp": 6.999999999999999,
+    "physical_by_eta": [
+      0.009999999999999998,
+      0.039999999999999994,
+      0.07999999999999999,
+      0.13
+    ]
+  },
+  "exp2_measure_comparison": {
+    "mc_physical_return": 0.08464705015546282,
+    "theory_physical_return": 0.08328706767495864,
+    "mc_riskneutral_return": 0.00981770716160563,
+    "theory_riskneutral_return": 0.010050167084167949,
+    "loss_prob_physical": 0.37959,
+    "loss_prob_riskneutral": 0.52084
+  },
+  "exp3_option_implied_density": {
+    "forward": 101.00501670841679,
+    "implied_mean_from_density": 101.0050166546835,
+    "implied_simple_return": 0.010050166546835104,
+    "forward_simple_return": 0.010050167084167949,
+    "physical_expected_return": 0.08328706767495864,
+    "forecast_gap_pp": 7.323690112812353,
+    "density_mode": 95.0,
+    "physical_median": 106.18365465453596
+  },
+  "exp4_horizon": {
+    "horizons": [
+      1.0,
+      5.0,
+      10.0,
+      20.0
+    ],
+    "implied_cumulative": [
+      0.010050167084167949,
+      0.05127109637602412,
+      0.10517091807564749,
+      0.22140275816016985
+    ],
+    "physical_cumulative": [
+      0.08328706767495864,
+      0.4918246976412701,
+      1.2255409284924674,
+      3.953032424395113
+    ],
+    "loss_prob_q": [
+      0.5199388058383725,
+      0.544510353744683,
+      0.5628164694185541,
+      0.5884683631209393
+    ],
+    "loss_prob_p": [
+      0.3820885778110474,
+      0.2511674771802511,
+      0.17139085557395572,
+      0.08985624743949999
+    ],
+    "gap_1y_pp": 7.323690059079069,
+    "gap_20y_pp": 373.16296662349436
+  },
+  "exp5_estimation": {
+    "true_eta": 0.35,
+    "assets": 60,
+    "replications": 120,
+    "by_sample": {
+      "60": {
+        "mean_slope": 0.239291019888507,
+        "sd_slope": 0.8560715896453351,
+        "mean_slope_with_true_vol": 0.24428712664705057,
+        "mean_r2": 0.023592248038982595
+      },
+      "252": {
+        "mean_slope": 0.3377250180947163,
+        "sd_slope": 0.4015434447053039,
+        "mean_slope_with_true_vol": 0.33489623158892845,
+        "mean_r2": 0.03306446673841929
+      },
+      "1260": {
+        "mean_slope": 0.34472714064242366,
+        "sd_slope": 0.17744743314774086,
+        "mean_slope_with_true_vol": 0.3445469219310435,
+        "mean_r2": 0.0867170121236782
+      }
+    },
+    "attenuation_60": 0.11070898011149297,
+    "attenuation_1260": 0.0052728593575763205
+  }
+}
