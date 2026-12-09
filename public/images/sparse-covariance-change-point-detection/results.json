@@ -1,0 +1,104 @@
+{
+  "heatmap": {
+    "max_true_delta": 0.6664533333333335,
+    "max_estimated_delta": 0.8503661725654883,
+    "frobenius_true": 3.379546561460021,
+    "frobenius_estimated": 4.829406542847291
+  },
+  "calibration": {
+    "critical": {
+      "frob": 1.1450121350391067,
+      "max": 4.923191273684974,
+      "topk": 67.96758114225548
+    },
+    "size": {
+      "frob": 0.055,
+      "max": 0.04,
+      "topk": 0.0475
+    },
+    "cal_reps": 400
+  },
+  "power": {
+    "k_values": [
+      1,
+      2,
+      4,
+      6,
+      12,
+      20,
+      30
+    ],
+    "power": {
+      "frob": [
+        0.045,
+        0.1,
+        0.915,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max": [
+        0.045,
+        0.755,
+        0.995,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "topk": [
+        0.05,
+        0.485,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "reps": 200
+  },
+  "localization": {
+    "frob_tau60": {
+      "detected": 200,
+      "median_error": 3.0,
+      "q90_error": 22.299999999999983
+    },
+    "frob_tau200": {
+      "detected": 200,
+      "median_error": 3.0,
+      "q90_error": 15.099999999999994
+    },
+    "frob_tau340": {
+      "detected": 183,
+      "median_error": 3.0,
+      "q90_error": 19.0
+    },
+    "topk_tau60": {
+      "detected": 200,
+      "median_error": 2.0,
+      "q90_error": 13.099999999999994
+    },
+    "topk_tau200": {
+      "detected": 200,
+      "median_error": 2.0,
+      "q90_error": 12.099999999999994
+    },
+    "topk_tau340": {
+      "detected": 192,
+      "median_error": 3.0,
+      "q90_error": 14.0
+    }
+  },
+  "binary": {
+    "tau1": 140,
+    "tau2": 260,
+    "reps": 200,
+    "any_detection_rate": 1.0,
+    "two_split_rate": 0.205,
+    "median_first": 117.0,
+    "median_second": 153.0,
+    "n_two_split": 41
+  }
+}
