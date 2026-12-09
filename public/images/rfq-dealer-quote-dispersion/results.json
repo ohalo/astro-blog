@@ -1,0 +1,83 @@
+{
+  "exp1_dispersion": {
+    "single_dealer_ask": 0.184763851774553,
+    "eight_dealer_ask": 0.06607727998166019,
+    "dispersion_n1": 0.0,
+    "dispersion_n8": 0.0879744108149595,
+    "sample_quote_spread": 0.22247052333186812
+  },
+  "exp2_price_improvement": {
+    "best_premium_n2": -0.05187913388447444,
+    "best_premium_n4": -0.0776271703509458,
+    "best_premium_n8": -0.1139227200183398,
+    "best_premium_n12": -0.13278230706080205,
+    "share_n2": 0.390708182685202,
+    "share_n4": 0.5846198342931315,
+    "share_n8": 0.8579661141613822,
+    "ask_n1": 0.184763851774553,
+    "ask_n4": 0.10237282964905421
+  },
+  "exp3_leakage_tradeoff": {
+    "delta": {
+      "low": 0.01,
+      "medium": 0.03,
+      "high": 0.06
+    },
+    "optimal_dealers": {
+      "low": 12,
+      "medium": 7,
+      "high": 3
+    },
+    "cost_at_optimum": {
+      "low": -0.09666480706080205,
+      "medium": -0.04544093122060408,
+      "high": -0.01773875284569927
+    },
+    "cost_n1": {
+      "low": 0.007772185107886381,
+      "medium": 0.013788851774553048,
+      "high": 0.02281385177455305
+    },
+    "cost_n12": {
+      "low": -0.09666480706080205,
+      "medium": -0.024429807060802056,
+      "high": 0.08392269293919793
+    },
+    "premium_n1": 0.004763851774553048,
+    "leakage_n12": 0.10835249999999999
+  },
+  "exp4_dispersion_regimes": {
+    "sigma": {
+      "tight": 0.03,
+      "normal": 0.09,
+      "wide": 0.15
+    },
+    "optimal_dealers": {
+      "tight": 2,
+      "normal": 7,
+      "wide": 9
+    },
+    "gain_vs_n1": {
+      "tight": 0.01627114785975127,
+      "normal": 0.05898851879421595,
+      "wide": 0.1404830021138292
+    },
+    "premium_n6_normal": -0.09159626749765849
+  },
+  "exp5_client_urgency": {
+    "p_informed": {
+      "calm": 0.1,
+      "normal": 0.3,
+      "urgent": 0.6
+    },
+    "optimal_dealers": {
+      "calm": 12,
+      "normal": 7,
+      "urgent": 3
+    },
+    "leakage_n8_normal": 0.0720325,
+    "premium_n8_normal": -0.1139227200183398,
+    "posttrade_drift_n8": 0.07264984306156856,
+    "informed_count_n8": 2.4010833333333332
+  }
+}
