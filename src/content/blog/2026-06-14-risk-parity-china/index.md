@@ -908,8 +908,8 @@ def risk_parity_with_stop_loss(returns_df, max_drawdown_limit=-0.10):
 **下期预告**：《因子投资中国实战：哪些因子在A股真正有效？》—— 价值、动量、质量、低波...哪些因子在A股能赚钱？哪些因子已经失效？我们用数据说话。
 
 **相关资源**：
-- [Bridgewater All Weather Fund白皮书](https://www.bridgewater.com/resources/all-weather)
-- [Risk Parity: A Portfolio Strategy for the Long Run by PanAgora](https://www.panagora.com/wp-content/uploads/2018/10/Risk-Parity-A-Portfolio-Strategy-for-the-Long-Run.pdf)
+- [Bridgewater 官网](https://www.bridgewater.com/)（全天候策略的提出方，白皮书原文已下线）
+- [PanAgora 官网](https://www.panagora.com/)（Risk Parity 论文作者机构，PDF 原文已下线）
 - [风险平价策略在中国市场的实证研究（学术论文）](https://www.cnki.net/)
 
 *希望这篇文章能帮你理解风险平价的原理、局限性和中国化改良方案。如果你有任何问题或想法，欢迎在评论区讨论！*

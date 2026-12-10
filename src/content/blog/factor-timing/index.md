@@ -507,6 +507,6 @@ weights = weights * scale[:, np.newaxis]
 
 ---
 
-*本文代码已上传至GitHub: [factor-timing-demo](https://github.com/example/factor-timing)*
+*本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。*
 
 *如有疑问或建议，欢迎在评论区讨论！*

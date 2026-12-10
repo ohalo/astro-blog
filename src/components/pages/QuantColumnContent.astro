@@ -7,7 +7,7 @@
 import type { CollectionEntry } from 'astro:content'
 
 import { getCollection } from 'astro:content'
-import { sortMDByDate } from 'astro-pure/server'
+import { sortPostsByDate } from '../../libs/posts'
 
 import { dict, localePath } from '@/i18n'
 import type { Locale } from '@/i18n'
@@ -27,7 +27,7 @@ const isQuant = (post: CollectionEntry<'blog'>) =>
   post.data.tags.some((tag) =>
     ['量化', 'quant', '交易', '投资'].some((k) => tag.toLowerCase().includes(k))
   )
-const quantPosts = sortMDByDate(allPosts.filter(isQuant))
+const quantPosts = sortPostsByDate(allPosts.filter(isQuant))
 
 const levelLabel: Record<string, string> = {
   beginner: t('入门', 'Beginner'),

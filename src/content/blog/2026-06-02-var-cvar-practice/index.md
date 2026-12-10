@@ -491,4 +491,4 @@ VaR和CVaR不是对立的，而是**互补的**：
 2. Basel Committee (2016). "Minimum Capital Requirements for Market Risk." *Basel III*.
 3. Rockafellar, R. T., & Uryasev, S. (2000). "Optimization of Conditional Value-at-Risk." *Journal of Risk*.
 
-**代码示例下载**：[GitHub Gist](https://gist.github.com/halo/var-cvar-practice)
+**代码获取**：本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。

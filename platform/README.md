@@ -4,9 +4,10 @@
 阶段零以 CLI 形式把聚合结果发布为 `public/data/*.json` 静态文件，随博客一起部署到 Vercel。
 
 ```
-baostock ──采集──▶ quant-data/*.parquet ──DuckDB 聚合──▶ public/data/kline/*.json ──git push──▶ Vercel
-   (数据源适配层)      (数据湖, gitignore)      (发布器 qplat publish)      (前端 KLine.astro 直读)
+baostock ──采集──▶ quant-data/*.parquet ──DuckDB 聚合发布──▶ public/data/{kline,watchlist,index}/*.json ──git push──▶ Vercel
+   (数据源适配层)      (数据湖, gitignore)      (发布器 qplat publish)          (前端 /dash 工作台直读)
 ```
+分时/五日不走发布链路（盘中数据分钟级过期），由 Vercel Serverless `/api/stock-minute` 代理腾讯分钟行情。
 
 ## 环境重建（新机器照抄一遍即可）
 
@@ -21,12 +22,12 @@ uv pip install --python .venv/bin/python baostock pandas pyarrow duckdb numpy
 
 | 命令 | 作用 |
 |---|---|
-| `ingest-daily --code 600519 [--start --end]` | 日线（未复权）拉取入库，默认近 10 年，幂等 upsert |
+| `ingest-daily --code 600519 [--start --end]` | 日线入库（含 turn/peTTM/pbMRQ），默认近 10 年，幂等 upsert |
 | `ingest-adjust --code 600519` | 复权因子（除息日粒度）入库 |
-| `ingest-calendar` / `ingest-list` | 交易日历 / 证券主表入库 |
-| `publish-kline --code 600519 [--count 250]` | 发布单票 K线 JSON 到 `public/data/kline/` |
-| `publish-all [--count 250]` | 发布数据湖内全部股票 |
-| `daily` | **launchd 入口**：日历/主表 + codes.txt 逐票增量入库 + 发布 |
+| `ingest-calendar` / `ingest-list` / `ingest-index` | 交易日历 / 证券主表 / 五大指数入库 |
+| `publish-kline --code 600519` | 发布 K线 JSON **v2**：`periods{d,w,m,y}` + `meta` + `stats` |
+| `publish-all` / `publish-watchlist` / `publish-indices` | 全量 K线 / 自选列表 / 行情带发布 |
+| `daily` | **launchd 入口**：日历/主表/指数 + codes.txt 逐票增量 + 全部发布 |
 | `status` | 数据湖与发布产物体检 |
 
 自选管理：编辑 `codes.txt`（一行一个代码）。

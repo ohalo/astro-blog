@@ -914,10 +914,10 @@ class OptimizedBacktestSystem:
 
 ## 参考资源
 
-1. **Numba官方文档**: https://numba.pydata.org/numba-doc/
-2. **Python性能优化指南**: https://wiki.python.org/moin/PythonSpeed/PerformanceTips
-3. **NumPy性能技巧**: https://numpy.org/doc/stable/reference/routines.performance.html
-4. **Pandas优化技巧**: https://pandas.pydata.org/pandas-docs/stable/user_guide/enhancingperf.html
+1. **Numba 官方文档**: https://numba.readthedocs.io/en/stable/
+2. **Python 性能优化指南**: https://wiki.python.org/moin/PythonSpeed/PerformanceTips
+3. **NumPy 性能技巧**: https://numpy.org/doc/stable/reference/routines.html
+4. **Pandas 优化技巧**: https://pandas.pydata.org/docs/user_guide/enhancingperf.html
 5. **量化交易系统架构**: 参考开源项目 Backtrader, Zipline, VectorBT
 
 ---

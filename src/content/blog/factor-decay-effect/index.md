@@ -269,4 +269,4 @@ $$\max_w w^T \mu - \lambda w^T \Sigma w - \gamma \sum_i w_i \cdot \text{decay}_i
 
 ---
 
-*本文代码和数据可在 [GitHub仓库](https://github.com/halo/quant-research) 获取*
+*本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。*

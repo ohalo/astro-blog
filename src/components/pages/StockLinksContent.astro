@@ -126,7 +126,7 @@ const hostOf = (url: string) => {
 </p>
 
 <script define:vars={{ countTemplate: d.links.matchCount }}>
-  const input = document.getElementById('link-search') as HTMLInputElement | null
+  const input = document.querySelector<HTMLInputElement>('#link-search')
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-link-card]'))
   const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-link-section]'))
   const countEl = document.getElementById('link-match-count')

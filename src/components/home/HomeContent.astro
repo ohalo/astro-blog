@@ -4,7 +4,7 @@
  * 结构：不对称 Hero + 真实累计曲线终端 → Bento 栏目区 → 编辑式文章索引 → 站点矩阵。
  * 所有统计与文章标题均来自 blog 集合实时计算，示意图形明确标注 SCHEMATIC。
  */
-import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { getBlogPosts, sortPostsByDate } from '../../libs/posts'
 
 import { dict, localePath } from '@/i18n'
 import type { Locale } from '@/i18n'
@@ -18,8 +18,8 @@ const en = locale === 'en'
 const d = dict(locale)
 const t = (zh: string, enText: string) => (en ? enText : zh)
 
-const allPosts = await getBlogCollection()
-const latestPosts = sortMDByDate(allPosts)
+const allPosts = await getBlogPosts()
+const latestPosts = sortPostsByDate(allPosts)
 
 // 量化文章统计（与 /quant-column 同口径）
 const quantPosts = allPosts.filter((post) =>

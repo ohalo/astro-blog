@@ -14,8 +14,11 @@ from datetime import date
 import baostock as bs
 import pandas as pd
 
-DAILY_FIELDS = "date,code,open,high,low,close,preclose,volume,amount,turn,pctChg,tradestatus,isST"
-_DAILY_NUMERIC = ["open", "high", "low", "close", "preclose", "volume", "amount", "turn", "pct_chg"]
+DAILY_FIELDS = ("date,code,open,high,low,close,preclose,volume,amount,turn,"
+                "pctChg,peTTM,pbMRQ,tradestatus,isST")
+INDEX_FIELDS = "date,code,open,high,low,close,preclose,volume,amount,pctChg,tradestatus"
+_DAILY_NUMERIC = ["open", "high", "low", "close", "preclose", "volume", "amount", "turn",
+                  "pct_chg", "peTTM", "pbMRQ"]
 
 
 def normalize_code(code: str) -> str:
@@ -66,24 +69,28 @@ def _rs_to_df(rs) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=rs.fields)
 
 
-def fetch_daily(ts_code: str, start: str, end: str, adjust: str = "none") -> pd.DataFrame:
+def fetch_daily(ts_code: str, start: str, end: str, adjust: str = "none",
+                index: bool = False) -> pd.DataFrame:
     """日线（默认未复权）。返回列: ts_code, trade_date(str), open..close, preclose,
-    volume(股), amount(元), turn(%), pct_chg(%), tradestatus(1正常/0停牌), is_st。
+    volume(股), amount(元), turn(%), pct_chg(%), peTTM, pbMRQ, tradestatus(1正常/0停牌), is_st。
+    index=True 走指数口径（无 turn/pe/isST 字段）。
     """
     flag = {"none": "3", "front": "2", "back": "1"}[adjust]
+    fields = INDEX_FIELDS if index else DAILY_FIELDS
     with session():
         rs = bs.query_history_k_data_plus(
-            normalize_code(ts_code), DAILY_FIELDS,
+            normalize_code(ts_code), fields,
             start_date=start, end_date=end, frequency="d", adjustflag=flag,
         )
         df = _rs_to_df(rs)
     if df.empty:
         return df
     df = df.rename(columns={"date": "trade_date", "code": "ts_code", "pctChg": "pct_chg", "isST": "is_st"})
-    for col in _DAILY_NUMERIC:
+    for col in [c for c in _DAILY_NUMERIC if c in df.columns]:
         df[col] = pd.to_numeric(df[col], errors="coerce")  # 停牌日空串 -> NaN
     for col in ("tradestatus", "is_st"):
-        df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce").astype("Int64")
     return df.reset_index(drop=True)
 
 

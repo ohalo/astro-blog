@@ -1,5 +1,7 @@
 # astro-blog 项目长期备忘
 
+> **🎨 页面设计 / UI 改版任务，先读 [`DESIGN-SYSTEM.md`](./DESIGN-SYSTEM.md)** —— 黑金设计系统唯一权威规范（token / 三层 frame / 四层 CSS / 页面映射 / 复用组件 / 改造 SOP / 设计踩坑 / 三份 Ardot 设计稿链接）。本日志里的设计大段记录是过程留档，结论以该规范为准。
+
 ## 站点与部署
 - 线上域名 https://blog.halo26812.eu.org（astro.config site），Vercel 部署约 3-6 分钟。
 - 文章页 URL 返回 308 是尾斜杠重定向，curl 必须加 -L。
@@ -39,10 +41,14 @@
 - numpy 2.x 已删 `np.trapz`，用 `np.trapezoid`（写 fallback 兼容旧版）。
 - 文章与代码同源的更简做法：核心脚本本身就是文章代码块，md 里放占位符由 build 脚本注入，再抽出来 exec 深度比对 results.json。
 
+- **SGD 步长稳定条件**：期望 Hessian 的谱条件 γλ_max(H)<2 不等于单步稳定；真正出现的是 γ||x_t||²，重尾特征会让常步长扫描在大端偶发爆炸（2026-12-09 实测 γ=0.2 误差 1e122）。γ=a/t 还要给 t0（如 a/(t+60)）避开首步爆炸；Polyak 平均修方差阶数，不修目标漂移，漂移下平均可反输 2 倍。
+- **变点模拟的基线分离**：生成 alternative 时，基线样本必须始终用 Σ0，突变段才用 Σ1；若基线误用 `_covariance(k)` 且 post 也是同一矩阵，等于零变化，功效全在虚警水平（2026-12-09 踩过）。端点单样本协方差重尾会主导 argmax，扫描要留 MARGIN，并同时报定位中位数与 90 分位。
+
 ## 同日多批次发布与线上校验（2026-11-08 傍晚补充）
 - 同一天跑两批自动化时，第二批要置顶就把 `publishDate` 写成 ISO datetime（如 `'2026-11-08T09:20:00Z'`）；schema 是 `z.coerce.date()`，能正常解析，比上午纯日期批次（当天 00:00 UTC）晚即可排到 advanced 区最前。已由 dist 与线上双重确认，不影响页面显示。
 - 验证线上中文标题**别用** `curl ... | grep -o '中文标题'`：专栏页是 1.5MB 单行 HTML，实测 grep 返回空但内容其实存在，会误判「没部署」。用 `curl -o /tmp/x.bin` 后由 Python 读 bytes → decode → 判断子串，或直接 Python urllib 取回。判定标准仍是 `MISS`/新 `last-modified` + 标题命中，且至少连续两轮通过。
 - **连续两轮判定不要再要求两轮都 `MISS`**：强制回源第一次拿到 `MISS` 后，CDN 会把新版本缓存下来，后续轮次正常返回 `HIT`（带同样的新 `last-modified`）。正确条件是「新 `last-modified` + 标题/文章页/资产/普通访问全命中」，`MISS` 只作为首轮回源生效的证据。实测曾因写死两轮 MISS 而误报验证失败。
+- **并发批次撞车（2026-12-10 第 57 次）**：fetch 后发现远端已有同日另一批提交时，用户 WIP 挡 `pull --rebase` 不要 stash；先精确 commit 本批，再 `git merge origin/main`，`quant-column.md` 同位置必冲突，按 `publishDate` 排序合并两个当日分组（晚的在上），再只 add 该文件提交合并。用户 WIP 全程不碰。
 
 ## 对照实验与误差口径（2026-11-08 晚间，重要）
 - **对照方法必须同源优化器**：用「零填充 + 迭代 SVD」当低秩对照，会在观测噪声上越迭代越差（实测 15→80 轮误差反升），得出的「结构方法大胜」是打稻草人。改成与 CP-ALS 一样只在观测元素上做加权最小二乘的矩阵 ALS 后，差异才真正来自结构假设。
@@ -67,5 +73,7 @@
 
 ## 文章 stitch 与报表量纲（2026-11-15 傍晚）
 - md 里的 `<!--CODE-->` 代码占位符必须**裸写**（独占一行、不带 ```python 围栏）；若写在围栏内，`stitch()` 会注入整块围栏形成双嵌套，verify 报「代码块与 core 不一致」。
+- **tag 站内链接必须小写**：astro-pure 把标签统一转小写，frontmatter 写 `AI观察` 但 tag 页 URL 是 `/tags/ai观察`，`/tags/AI观察` 线上 404（2026-11-24 实测）。
+- 全库巡检命令：`python3 scripts/quant_verify.py --all-images`（含 HTML `<img>`）与 `--all-links`（md 链接 + `<a href>` 站内死链），发版前可跑。
 - 数值报表量纲要与正文理论桥一致（例：HP 的 λ 必须按 σ_ε²/q 换算，不能用 1/q）；DP/最优停止的实现性校验对象是**鞅极限 p0**（可选停时定理），不是先知才能兑现的 E[max]。
 - 用户 WIP 挡 `git pull --rebase` 时先 `git fetch` 查远端是否真有更新：无更新直接 push 即可，别 stash 用户文件。批次提交一律 `git add` 精确点名，禁 `git add -A`。

@@ -374,9 +374,6 @@ LSTM在量化交易中的应用前景广阔，但需要警惕：
 
 ---
 
-**下载代码和数据**：
-- [GitHub仓库](https://github.com/halo/quant-lstm)
-- [示例数据集](https://example.com/data/hs300.csv)
-- [Jupyter Notebook教程](https://github.com/halo/quant-lstm/blob/main/tutorial.ipynb)
+**代码获取**：本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。
 
 *下期预告*：Markowitz均值方差模型在中国市场的实战应用（附Python代码）

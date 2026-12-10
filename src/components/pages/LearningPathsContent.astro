@@ -435,10 +435,10 @@ const reviewSafe = JSON.stringify({
     renderSection(section)
 
     section.addEventListener('click', (e) => {
-      const target = e.target as HTMLElement
-      const sec = target.closest('section.lp-card')
-      if (!sec) return
-      const pathId = sec.dataset.path as string
+      const target = e.target instanceof HTMLElement ? e.target : null
+      const sec = target?.closest<HTMLElement>('section.lp-card')
+      if (!target || !sec) return
+      const pathId = sec.dataset.path ?? ''
 
       if (target.closest('.lp-reset')) {
         delete progress[pathId]

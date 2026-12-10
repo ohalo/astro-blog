@@ -711,8 +711,7 @@ def risk_management(selected_stocks, max_position=0.05, stop_loss=-0.10):
 
 ## 八、完整代码与数据
 
-**GitHub仓库**：  
-[github.com/halo/quant-momentum-China](https://github.com/halo/quant-momentum-china)
+**代码获取**：本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。
 
 **包含**：
 - ✅ 数据获取脚本（Tushare）

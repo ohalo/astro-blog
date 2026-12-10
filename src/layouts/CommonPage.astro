@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro'
+import type { SiteMeta } from 'astro-pure/types'
 
 import { TOC } from 'astro-pure/components/pages'
 import PageLayout from '@/layouts/ContentLayout.astro'
@@ -7,15 +8,16 @@ import { Comment, PageInfo } from '@/components/waline'
 
 interface Props {
   title: string
+  meta?: SiteMeta
   headings?: MarkdownHeading[]
   view?: boolean
   comment?: boolean
 }
 
-const { title, headings, view, comment: enableComment, ...props } = Astro.props
+const { title, meta, headings, view, comment: enableComment, ...props } = Astro.props
 ---
 
-<PageLayout meta={{ title }} {...props}>
+<PageLayout meta={meta ?? { title }} {...props}>
   {headings?.length && <TOC headings={headings} slot='sidebar' />}
   <slot name='sidebar' slot='sidebar' />
 

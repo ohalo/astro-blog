@@ -17,6 +17,15 @@ CODES_FILE = Path(os.environ.get("QUANT_CODES_FILE", str(PLATFORM_DIR / "codes.t
 
 DEFAULT_LOOKBACK_YEARS = 10
 
+# 行情带指数（baostock 支持指数日线）
+INDEX_UNIVERSE = [
+    ("sh.000001", "上证指数"),
+    ("sz.399001", "深证成指"),
+    ("sz.399006", "创业板指"),
+    ("sh.000300", "沪深300"),
+    ("sh.000905", "中证500"),
+]
+
 
 def ensure_dirs() -> None:
     (DATA_DIR / "daily_bar").mkdir(parents=True, exist_ok=True)

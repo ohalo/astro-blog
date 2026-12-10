@@ -346,6 +346,6 @@ def vwap_execution(order, price_data, volume_data, lookback=30):
 
 ---
 
-*本文代码已上传GitHub：[quant-rebalancing-strategy](https://github.com/halo/quant-strategies)*
+*本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。*
 
 *免责声明：本文仅供参考，不构成投资建议。再平衡策略需结合个人情况调整。*

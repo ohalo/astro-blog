@@ -683,4 +683,4 @@ execution_dashboard('ORDER_20260602_001')
 2. Almgren, R., & Chriss, N. (2001). "Optimal Execution of Portfolio Transactions." *Journal of Risk*.
 3. 上海证券交易所 (2023). 《程序化交易管理实施细则》.
 
-**代码仓库**：[GitHub - Execution Algorithms](https://github.com/halo/execution-algos)
+**代码获取**：本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。

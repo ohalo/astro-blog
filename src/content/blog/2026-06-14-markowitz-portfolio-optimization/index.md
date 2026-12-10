@@ -603,9 +603,6 @@ cvar_weights = cvar_optimization(returns, alpha=0.05)
 
 ---
 
-**完整代码仓库**：
-- [GitHub - Markowitz Portfolio Optimization](https://github.com/halo/quant-portfolio)
-- [在线Jupyter Notebook](https://colab.research.google.com/github/halo/quant-portfolio/blob/main/markowitz.ipynb)
-- [视频教程](https://www.bilibili.com/video/BV1xx411c7mu)
+**代码获取**：本文全部代码已内嵌在上方代码块中，可直接复制运行；数据由脚本内生成，无需外部下载。
 
 *下期预告*：Black-Litterman模型——当量化遇见主观判断

@@ -44,6 +44,10 @@ def upsert_daily_bar(df: pd.DataFrame) -> dict:
     return _upsert_yearly(df, config.DATA_DIR / "daily_bar")
 
 
+def upsert_index_bar(df: pd.DataFrame) -> dict:
+    return _upsert_yearly(df, config.DATA_DIR / "index_bar")
+
+
 def upsert_adjust_factor(df: pd.DataFrame) -> dict:
     return _upsert_yearly(df, config.DATA_DIR / "adjust_factor")
 
@@ -75,6 +79,17 @@ def query(sql: str, params=None) -> pd.DataFrame:
 
 def daily_bar_sql() -> str:
     return f"read_parquet('{_sql_path('daily_bar/*/*.parquet')}', hive_partitioning=0)"
+
+
+def index_bar_sql() -> str:
+    return f"read_parquet('{_sql_path('index_bar/*/*.parquet')}', hive_partitioning=0)"
+
+
+def load_index_bar(ts_code: str) -> pd.DataFrame:
+    import glob
+    if not glob.glob(str(config.DATA_DIR / "index_bar" / "*" / "*.parquet")):
+        return pd.DataFrame()
+    return query(f"SELECT * FROM {index_bar_sql()} WHERE ts_code = ? ORDER BY trade_date", [ts_code]).reset_index(drop=True)
 
 
 def lake_codes() -> list[str]:

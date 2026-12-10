@@ -58,7 +58,7 @@ const { initialCode = '600519' } = Astro.props
     week52High: number | null; week52Low: number | null; time: string; kline: Bar[]
   }
   interface Payload {
-    code: string; name: string; market: string
+    code: string; name: string; market: string; tradeDate?: string
     meta: { price: number; prevClose: number; open: number; high: number; low: number; chg?: number | null; chgPct?: number | null; volume: number; amount: number; turn: number; pe: number | null; pb: number | null }
     stats: { hi52: number | null; lo52: number | null; avgVol5: number | null; volRatio: number | null; vol20Ann: number | null; mom20: number | null; ddFromHi52: number | null; pePct: null; rsi: number | null; atrPct: number | null; mdd: number | null; sharpe: number | null; ma5: number | null; ma10: number | null; ma20: number | null; maBull: boolean | null }
     kline: Bar[] // 日线（已含 ohlcv），周/月/年由前端聚合

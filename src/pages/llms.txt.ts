@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 
-import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { getBlogPosts, sortPostsByDate } from '../libs/posts'
 
 const SITE = new URL('/', import.meta.env.SITE).href.replace(/\/$/, '')
 
@@ -41,7 +41,7 @@ const PILLARS: { section: string; ids: string[] }[] = [
 ]
 
 export const GET: APIRoute = async () => {
-  const posts = sortMDByDate(await getBlogCollection())
+  const posts = sortPostsByDate(await getBlogPosts())
   const byId = new Map(posts.map((post) => [post.id, post]))
 
   const sections = PILLARS.map(({ section, ids }) => {

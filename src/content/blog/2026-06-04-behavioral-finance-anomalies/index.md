@@ -73,4 +73,4 @@ loser_portfolio = momentum_36m.nsmallest(30)  # 最差30只
 *参考资料：*
 - De Bondt, W. F., & Thaler, R. (1985). Does the stock market overreact?
 - Barberis, N., & Thaler, R. (2003). A survey of behavioral finance.
-- 雪球API文档：https://xueqiu.com/api/docs
+- 行情数据接口：雪球开放接口（已下线，本文示例代码用合成数据替代）

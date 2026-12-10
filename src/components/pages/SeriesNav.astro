@@ -46,7 +46,7 @@ for (const tag of post.data.tags) {
 
 let idx = -1
 if (series) {
-  series.sort((a, b) => a.data.publishDate - b.data.publishDate || (a.id < b.id ? -1 : 1))
+  series.sort((a, b) => a.data.publishDate.getTime() - b.data.publishDate.getTime() || (a.id < b.id ? -1 : 1))
   idx = series.findIndex((p) => p.id === post.id)
   if (idx < 0) series = null
 }
