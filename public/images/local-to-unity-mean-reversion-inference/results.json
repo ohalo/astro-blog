@@ -1,0 +1,330 @@
+{
+  "setting": {
+    "T": 240,
+    "grid_points": 43,
+    "table_reps": 3000,
+    "eval_reps": 2000
+  },
+  "t_distributions": {
+    "df_critical": -2.87,
+    "grid_size": 43
+  },
+  "quantile_table": {
+    "table": [
+      {
+        "c": -40.0,
+        "q025": -6.041002443984552,
+        "q975": -3.778518698958729
+      },
+      {
+        "c": -20.0,
+        "q025": -4.623150860276492,
+        "q975": -2.4900769029763237
+      },
+      {
+        "c": -10.0,
+        "q025": -3.940151568780102,
+        "q975": -1.570412416928355
+      },
+      {
+        "c": -6.0,
+        "q025": -3.5670477950018316,
+        "q975": -1.0440297800519716
+      },
+      {
+        "c": 0.0,
+        "q025": -3.1503523216339135,
+        "q975": 0.20180663275615554
+      },
+      {
+        "c": 10.0,
+        "q025": 267.5126517348432,
+        "q975": 17507.23223115293
+      }
+    ]
+  },
+  "coverage": {
+    "evaluations": [
+      {
+        "c": 0.0,
+        "true_half_life": null,
+        "local_coverage": 0.9465,
+        "naive_coverage": 0.709,
+        "mean_ci_length": 13.524098357116253,
+        "upper_includes_unit_root": 0.979,
+        "df_reject_rate": 0.0475,
+        "naive_t_reject_rate": 0.291,
+        "chat_mean": -5.224258861573247,
+        "chat_sd": 4.3526271021236855,
+        "rho_hat_ge_one": 0.051,
+        "half_life_point_median": 35.956861604374566,
+        "half_life_ci_coverage": 0.979,
+        "half_life_upper_infinite": 0.979
+      },
+      {
+        "c": -2.0,
+        "true_half_life": 82.83060470842246,
+        "local_coverage": 0.9535,
+        "naive_coverage": 0.8235,
+        "mean_ci_length": 14.898779780219575,
+        "upper_includes_unit_root": 0.969,
+        "df_reject_rate": 0.0615,
+        "naive_t_reject_rate": 0.362,
+        "chat_mean": -7.002597422643363,
+        "chat_sd": 4.710886970890901,
+        "rho_hat_ge_one": 0.008,
+        "half_life_point_median": 27.33727602598383,
+        "half_life_ci_coverage": 0.957,
+        "half_life_upper_infinite": 0.969
+      },
+      {
+        "c": -5.0,
+        "true_half_life": 32.923274992978826,
+        "local_coverage": 0.9475,
+        "naive_coverage": 0.873,
+        "mean_ci_length": 17.895395393517532,
+        "upper_includes_unit_root": 0.945,
+        "df_reject_rate": 0.1205,
+        "naive_t_reject_rate": 0.5845,
+        "chat_mean": -9.86377034629239,
+        "chat_sd": 5.37879361936231,
+        "rho_hat_ge_one": 0.0005,
+        "half_life_point_median": 18.44781052590134,
+        "half_life_ci_coverage": 0.9475,
+        "half_life_upper_infinite": 0.945
+      },
+      {
+        "c": -10.0,
+        "true_half_life": 16.286500477641216,
+        "local_coverage": 0.941,
+        "naive_coverage": 0.9135,
+        "mean_ci_length": 22.70565903793483,
+        "upper_includes_unit_root": 0.811,
+        "df_reject_rate": 0.3285,
+        "naive_t_reject_rate": 0.8635,
+        "chat_mean": -14.515574735943304,
+        "chat_sd": 6.118874258847406,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 11.906020095469895,
+        "half_life_ci_coverage": 0.941,
+        "half_life_upper_infinite": 0.811
+      },
+      {
+        "c": -20.0,
+        "true_half_life": 7.9661672362977995,
+        "local_coverage": 0.93,
+        "naive_coverage": 0.9255,
+        "mean_ci_length": 29.55647784121341,
+        "upper_includes_unit_root": 0.308,
+        "df_reject_rate": 0.859,
+        "naive_t_reject_rate": 0.999,
+        "chat_mean": -23.98342607867227,
+        "chat_sd": 7.262383515149044,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 6.753488140593916,
+        "half_life_ci_coverage": 0.93,
+        "half_life_upper_infinite": 0.308
+      },
+      {
+        "c": -40.0,
+        "true_half_life": 3.8017840169239308,
+        "local_coverage": 0.9535,
+        "naive_coverage": 0.935,
+        "mean_ci_length": 36.039889206920876,
+        "upper_includes_unit_root": 0.001,
+        "df_reject_rate": 1.0,
+        "naive_t_reject_rate": 1.0,
+        "chat_mean": -43.76125012052015,
+        "chat_sd": 9.333238974533556,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 3.523792319921223,
+        "half_life_ci_coverage": 0.9535,
+        "half_life_upper_infinite": 0.001
+      },
+      {
+        "c": -60.0,
+        "true_half_life": 2.409420839653209,
+        "local_coverage": 0.947,
+        "naive_coverage": 0.9455,
+        "mean_ci_length": 36.797579058252985,
+        "upper_includes_unit_root": 0.0,
+        "df_reject_rate": 1.0,
+        "naive_t_reject_rate": 1.0,
+        "chat_mean": -63.30149968779493,
+        "chat_sd": 10.716239988519026,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 2.2948882916840843,
+        "half_life_ci_coverage": 0.947,
+        "half_life_upper_infinite": 0.0
+      }
+    ]
+  },
+  "interval_shape": {
+    "evaluations": [
+      {
+        "c": 0.0,
+        "true_half_life": null,
+        "local_coverage": 0.94875,
+        "naive_coverage": 0.695,
+        "mean_ci_length": 13.651333968254194,
+        "upper_includes_unit_root": 0.97625,
+        "df_reject_rate": 0.045,
+        "naive_t_reject_rate": 0.305,
+        "chat_mean": -5.285916558806,
+        "chat_sd": 4.300991583323027,
+        "rho_hat_ge_one": 0.040625,
+        "half_life_point_median": 36.4765074913881,
+        "half_life_ci_coverage": 0.97625,
+        "half_life_upper_infinite": 0.97625
+      },
+      {
+        "c": -5.0,
+        "true_half_life": 32.923274992978826,
+        "local_coverage": 0.953125,
+        "naive_coverage": 0.874375,
+        "mean_ci_length": 17.900281603820975,
+        "upper_includes_unit_root": 0.94125,
+        "df_reject_rate": 0.11875,
+        "naive_t_reject_rate": 0.569375,
+        "chat_mean": -9.890348113506104,
+        "chat_sd": 5.373514307062613,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 18.145932834955886,
+        "half_life_ci_coverage": 0.953125,
+        "half_life_upper_infinite": 0.94125
+      },
+      {
+        "c": -10.0,
+        "true_half_life": 16.286500477641216,
+        "local_coverage": 0.94375,
+        "naive_coverage": 0.8925,
+        "mean_ci_length": 22.849509404975905,
+        "upper_includes_unit_root": 0.81,
+        "df_reject_rate": 0.32875,
+        "naive_t_reject_rate": 0.866875,
+        "chat_mean": -14.732708106339864,
+        "chat_sd": 6.442689342817162,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 11.843714990931282,
+        "half_life_ci_coverage": 0.94375,
+        "half_life_upper_infinite": 0.81
+      },
+      {
+        "c": -20.0,
+        "true_half_life": 7.9661672362977995,
+        "local_coverage": 0.930625,
+        "naive_coverage": 0.924375,
+        "mean_ci_length": 29.504967465404665,
+        "upper_includes_unit_root": 0.31,
+        "df_reject_rate": 0.85375,
+        "naive_t_reject_rate": 0.9975,
+        "chat_mean": -23.928667258462127,
+        "chat_sd": 7.487651570087186,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 6.916776735773238,
+        "half_life_ci_coverage": 0.930625,
+        "half_life_upper_infinite": 0.31
+      },
+      {
+        "c": -40.0,
+        "true_half_life": 3.8017840169239308,
+        "local_coverage": 0.95,
+        "naive_coverage": 0.9425,
+        "mean_ci_length": 35.94474754737013,
+        "upper_includes_unit_root": 0.000625,
+        "df_reject_rate": 1.0,
+        "naive_t_reject_rate": 1.0,
+        "chat_mean": -43.43528192746108,
+        "chat_sd": 9.375900228872359,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 3.5439266063455164,
+        "half_life_ci_coverage": 0.95,
+        "half_life_upper_infinite": 0.000625
+      },
+      {
+        "c": -60.0,
+        "true_half_life": 2.409420839653209,
+        "local_coverage": 0.941875,
+        "naive_coverage": 0.945,
+        "mean_ci_length": 36.96527462241133,
+        "upper_includes_unit_root": 0.0,
+        "df_reject_rate": 1.0,
+        "naive_t_reject_rate": 1.0,
+        "chat_mean": -63.05597562924199,
+        "chat_sd": 10.634408690878471,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 2.3103971836369466,
+        "half_life_ci_coverage": 0.941875,
+        "half_life_upper_infinite": 0.0
+      }
+    ]
+  },
+  "half_life": {
+    "evaluations": [
+      {
+        "c": -5.0,
+        "true_half_life": 32.923274992978826,
+        "local_coverage": 0.948125,
+        "naive_coverage": 0.870625,
+        "mean_ci_length": 17.91694995842442,
+        "upper_includes_unit_root": 0.9325,
+        "df_reject_rate": 0.12375,
+        "naive_t_reject_rate": 0.5575,
+        "chat_mean": -9.901304668961977,
+        "chat_sd": 5.413178790419889,
+        "rho_hat_ge_one": 0.000625,
+        "half_life_point_median": 18.54820647579663,
+        "half_life_ci_coverage": 0.948125,
+        "half_life_upper_infinite": 0.9325
+      },
+      {
+        "c": -10.0,
+        "true_half_life": 16.286500477641216,
+        "local_coverage": 0.946875,
+        "naive_coverage": 0.898125,
+        "mean_ci_length": 22.719488183330668,
+        "upper_includes_unit_root": 0.8225,
+        "df_reject_rate": 0.323125,
+        "naive_t_reject_rate": 0.868125,
+        "chat_mean": -14.57314212076551,
+        "chat_sd": 6.3866863361811035,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 11.899937170260259,
+        "half_life_ci_coverage": 0.946875,
+        "half_life_upper_infinite": 0.8225
+      },
+      {
+        "c": -20.0,
+        "true_half_life": 7.9661672362977995,
+        "local_coverage": 0.933125,
+        "naive_coverage": 0.924375,
+        "mean_ci_length": 29.587739754133878,
+        "upper_includes_unit_root": 0.315625,
+        "df_reject_rate": 0.858125,
+        "naive_t_reject_rate": 0.99875,
+        "chat_mean": -23.951559407461506,
+        "chat_sd": 7.485989721894949,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 6.953528880893183,
+        "half_life_ci_coverage": 0.933125,
+        "half_life_upper_infinite": 0.315625
+      },
+      {
+        "c": -40.0,
+        "true_half_life": 3.8017840169239308,
+        "local_coverage": 0.9525,
+        "naive_coverage": 0.931875,
+        "mean_ci_length": 36.081165966255604,
+        "upper_includes_unit_root": 0.000625,
+        "df_reject_rate": 1.0,
+        "naive_t_reject_rate": 1.0,
+        "chat_mean": -43.889942661674816,
+        "chat_sd": 9.331737884933357,
+        "rho_hat_ge_one": 0.0,
+        "half_life_point_median": 3.5222996832844107,
+        "half_life_ci_coverage": 0.9525,
+        "half_life_upper_infinite": 0.000625
+      }
+    ]
+  }
+}
