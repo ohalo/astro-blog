@@ -71,7 +71,7 @@ $\beta$ 称为**对冲比率（Hedge Ratio）**，表示需要多少单位的股
 1. **第一步**：用OLS回归估计 $\alpha$ 和 $\beta$
    $$
    P_t^A = \alpha + \beta \cdot P_t^B + \epsilon_t
-$$
+   $$
 
 2. **第二步**：对残差 $\epsilon_t$ 进行平稳性检验（ADF检验，Augmented Dickey-Fuller Test）
    - 原假设 $H_0$：残差有单位根（非平稳）

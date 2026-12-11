@@ -189,7 +189,7 @@ print(f"蒙特卡洛 95% VaR: {var_95_mc:.2f} 元")
 1. **不满足次可加性（Subadditivity）**：
    $$
    VaR(A + B) \leq VaR(A) + VaR(B)
-$$
+   $$
    VaR不一定满足这个不等式，违背风险分散原理。
 
 2. **忽略尾部风险**：

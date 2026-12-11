@@ -38,7 +38,7 @@ $$C = e^{-rT}\,\mathbb{E}[(e^{X_T}-K)^+],$$
 
 Fang-Schwert（2009）的出发点：密度在截断区间 $[a,b]$ 上的截断误差按 $e^{-L}$ 衰减（$L$ 以标准差计），所以先把无穷窗截成 $[x_0-Ls,\;x_0+Ls]$，再把密度展开为傅里叶-余弦级数
 
-$$f(x)\approx\sum_{n=0}^{N-1}'\,a_n\cos\!\Big(\frac{n\pi(x-a)}{b-a}\Big),\qquad a_n\approx\frac{2}{b-a}\,\mathrm{Re}\Big[\phi(u_n)e^{-iu_n a}\Big],$$
+$$f(x)\approx\sum_{n=0}^{N-1}{}^{\prime}\,a_n\cos\!\Big(\frac{n\pi(x-a)}{b-a}\Big),\qquad a_n\approx\frac{2}{b-a}\,\mathrm{Re}\Big[\phi(u_n)e^{-iu_n a}\Big],$$
 
 （撇号表示 $n=0$ 项减半，$u_n=n\pi/(b-a)$）。关键一步在分部积分：把导数从系数 $a_n$ 的密度来源转移到 payoff 上，得到**不依赖密度**的解析矩
 

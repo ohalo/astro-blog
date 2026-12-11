@@ -26,7 +26,7 @@ $$F(x_1,\dots,x_d) = C\big(F_1(x_1),\dots,F_d(x_d)\big)$$
 
 对密度求导，得到 Copula 密度的通用形式：
 
-$$c(u) = \frac{f_\nu,\Sigma}\big(t_\nu^{-1}(u_1),\dots,t_\nu^{-1}(u_d)\big)}{\prod_{i=1}^d f_\nu\big(t_\nu^{-1}(u_i)\big)}$$
+$$c(u) = \frac{f_{\nu,\Sigma}\big(t_\nu^{-1}(u_1),\dots,t_\nu^{-1}(u_d)\big)}{\prod_{i=1}^d f_\nu\big(t_\nu^{-1}(u_i)\big)}$$
 
 分子是多元标准 t 密度，分母是各维一元标准 t 密度的乘积。这个比值正是后面极大似然要用的东西——写成 log 域是标量，每一维的边际项必须**求和**后再相减，任何一处留在向量形态都会让优化器直接报错。
 
