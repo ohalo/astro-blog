@@ -24,7 +24,9 @@ const UA =
 
 function marketOf(code: string): string {
   if (!/^\d{6}$/.test(code)) throw new Error('代码需为 6 位数字')
-  // 9 开头是沪 B（900xxx），与 /api/stock 的 resolveMarket 保持一致；北交所才是 4/8 开头。
+  // 920xxx 是北交所新代码段，必须先于「9 开头」规则判断；
+  // 9 开头（900xxx）是沪 B，与 /api/stock 的 resolveMarket 保持一致；北交所老代码是 4/8 开头。
+  if (code.startsWith('920')) return 'bj'
   if (code[0] === '6' || code[0] === '9') return 'sh'
   if (code[0] === '0' || code[0] === '3') return 'sz'
   if (code[0] === '4' || code[0] === '8') return 'bj'

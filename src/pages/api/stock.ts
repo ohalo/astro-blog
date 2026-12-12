@@ -107,8 +107,13 @@ function resolveMarket(code: string, market?: string) {
     secidMarket = '0'
     exchange = 'SZ'
   } else {
-    // 自动识别
-    if (/^(6|9)/.test(c)) {
+    // 自动识别：920xxx 是北交所新代码段，必须先于「9 开头」规则判断；
+    // 9 开头（900xxx）是沪 B，与 /api/stock-kline 的 marketOf 保持一致。
+    if (c.startsWith('920')) {
+      prefix = 'bj'
+      secidMarket = '0'
+      exchange = 'BJ'
+    } else if (/^(6|9)/.test(c)) {
       prefix = 'sh'
       secidMarket = '1'
       exchange = 'SH'

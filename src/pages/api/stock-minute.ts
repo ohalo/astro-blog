@@ -21,9 +21,12 @@ const UA =
 
 function marketOf(code: string): string {
   if (/^\d{6}$/.test(code)) {
-    if (code[0] === '6') return 'sh'
+    // 920xxx 是北交所新代码段，必须先于「9 开头」规则判断。
+    if (code.startsWith('920')) return 'bj'
+    // 9 开头（900xxx）是沪 B，与 /api/stock、/api/stock-kline 的判定保持一致。
+    if (code[0] === '6' || code[0] === '9') return 'sh'
     if (code[0] === '0' || code[0] === '3') return 'sz'
-    if (['4', '8', '9'].includes(code[0])) return 'bj'
+    if (code[0] === '4' || code[0] === '8') return 'bj'
   }
   throw new Error(`无法识别市场: ${code}`)
 }
