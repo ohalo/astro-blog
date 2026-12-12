@@ -84,6 +84,17 @@ const pagefindIndexable =
         </>
       )
     }
+
+    {/* Google AdSense 自动广告 —— publisher: ca-pub-4566630200727947
+        全站 <head> 注入（BaseLayout 是唯一带 <html> 的布局，所有页面都会带上），
+        供 AdSense 站点审核与自动广告投放识别。
+        is:inline 保证 Astro 原样输出、不打包、不改执行时机。 */}
+    <script
+      is:inline
+      async
+      src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4566630200727947'
+      crossorigin='anonymous'
+    ></script>
   </head>
 
   <body
