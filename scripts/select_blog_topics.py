@@ -280,6 +280,143 @@ TOPIC_POOL = {
     ],
 }
 
+# =============================================================================
+# 运行时组合式主题生成器（替代「写死清单用尽就崩」的老兜底）
+# -----------------------------------------------------------------------------
+# 老脚本每批把候选 slug 写死在 TOPIC_POOL / fallback_pool / fresh_pool 里，
+# 发一批少一批，最终 assert「未能选出2个主题」。改为把主题拆成
+# 方法 × 场景 × 实验角度 三个正交维度，运行时做笛卡尔积并按磁盘现状过滤：
+#   - 组合空间远大于历史文章总量，不会因为发得多就枯竭；
+#   - slug 由三维 id 拼出，天然不重复，且能直接查磁盘排除已发布；
+#   - 用「方法 + 场景」双命中过滤已写过的组合，避免换个角度重发同一题。
+# 维度内容都可纯 numpy/scipy 用合成数据做真实实验，不依赖外部行情接口。
+# =============================================================================
+
+GEN_METHODS = [
+    ("bootstrap", "Bootstrap 重抽样", "统计推断"),
+    ("block-bootstrap", "移动块自助法", "统计推断"),
+    ("wild-bootstrap", "Wild Bootstrap", "统计推断"),
+    ("permutation-test", "置换检验", "统计推断"),
+    ("bayesian-inference", "贝叶斯后验推断", "统计推断"),
+    ("empirical-likelihood", "经验似然", "统计推断"),
+    ("gmm-estimation", "广义矩估计", "统计推断"),
+    ("maximum-likelihood", "极大似然估计", "统计推断"),
+    ("quantile-regression", "分位数回归", "回归建模"),
+    ("ridge-regression", "岭回归", "回归建模"),
+    ("lasso-shrinkage", "Lasso 收缩", "回归建模"),
+    ("elastic-net", "弹性网络", "回归建模"),
+    ("pca-factor", "主成分分析", "降维表示"),
+    ("factor-model", "因子模型", "降维表示"),
+    ("independent-component", "独立成分分析", "降维表示"),
+    ("kmeans-cluster", "K 均值聚类", "聚类分组"),
+    ("spectral-cluster", "谱聚类", "聚类分组"),
+    ("density-cluster", "密度聚类", "聚类分组"),
+    ("support-vector", "支持向量机", "机器学习"),
+    ("random-forest", "随机森林", "机器学习"),
+    ("gradient-boosting", "梯度提升树", "机器学习"),
+    ("neural-network", "神经网络", "机器学习"),
+    ("gaussian-process", "高斯过程", "机器学习"),
+    ("hidden-markov", "隐马尔可夫模型", "时序模型"),
+    ("arima-model", "ARIMA 模型", "时序模型"),
+    ("garch-model", "GARCH 波动率模型", "时序模型"),
+    ("vector-autoregression", "向量自回归", "时序模型"),
+    ("kalman-filter", "卡尔曼滤波", "时序模型"),
+    ("cointegration-test", "协整检验", "时序模型"),
+    ("change-point", "变点检测", "时序模型"),
+    ("granger-causality", "Granger 因果检验", "因果推断"),
+    ("difference-in-differences", "双重差分", "因果推断"),
+    ("synthetic-control", "合成控制法", "因果推断"),
+    ("instrumental-variable", "工具变量", "因果推断"),
+    ("causal-forest", "因果森林", "因果推断"),
+    ("optimal-transport", "最优传输", "组合优化"),
+    ("mean-variance", "均值方差优化", "组合优化"),
+    ("risk-parity", "风险平价", "组合优化"),
+    ("black-litterman", "Black-Litterman 模型", "组合优化"),
+    ("convex-optimization", "凸优化求解", "组合优化"),
+]
+
+GEN_CONTEXTS = [
+    ("factor-screening", "多因子筛选"),
+    ("portfolio-allocation", "资产配置"),
+    ("pairs-trading", "配对交易"),
+    ("volatility-forecast", "波动率预测"),
+    ("execution-cost", "交易执行成本"),
+    ("backtest-evaluation", "回测评估"),
+    ("regime-detection", "市场状态识别"),
+    ("high-frequency-noise", "高频微观结构噪声"),
+    ("option-pricing", "期权定价"),
+    ("credit-default", "信用违约预测"),
+    ("crypto-market", "加密资产市场"),
+    ("commodity-futures", "商品期货"),
+    ("bond-yield", "债券收益率曲线"),
+    ("fx-market", "外汇市场"),
+    ("index-tracking", "指数跟踪"),
+    ("event-study", "事件研究"),
+    ("text-sentiment", "文本情绪因子"),
+    ("liquidity-measure", "流动性度量"),
+    ("tail-risk", "尾部风险"),
+    ("correlation-structure", "相关结构"),
+    ("momentum-strategy", "动量策略"),
+    ("mean-reversion", "均值回复策略"),
+    ("statistical-arbitrage", "统计套利"),
+    ("fund-attribution", "基金业绩归因"),
+]
+
+GEN_ANGLES = [
+    ("small-sample", "小样本门槛", "小样本把结论整个翻过来"),
+    ("heavy-tail", "厚尾污染", "厚尾让常规置信区间失守"),
+    ("common-rng", "共同随机数", "共同随机数下才看得出方法差别"),
+    ("cost-sensitivity", "交易成本", "成本一抬升优势就消失"),
+    ("misspecification", "设定偏误", "设定错一格结论就偏"),
+    ("multiple-testing", "多重检验", "反复筛选把假阳性堆出来"),
+    ("out-of-sample", "样本外验证", "样本外把样本内的漂亮数字打回原形"),
+    ("asynchronous", "异步观测", "异步观测制造出假相关"),
+    ("regime-dependence", "状态依赖", "牛熊切换下参数自己会跑"),
+    ("applicability-boundary", "适用边界", "看似通用的方法在哪一层失效"),
+    ("error-propagation", "估计误差传播", "前一层估计误差把后一层结论带歪"),
+    ("robustness", "稳健性", "换个距离度量排序就变"),
+]
+
+
+def generate_topics(existing_slugs, existing_titles, limit=400):
+    """按 方法×场景×角度 生成尚未发布的候选主题。
+
+    过滤规则：
+      1. slug 未被磁盘占用（唯一安全新建条件）；
+      2. 标题未与已有文章精确重复；
+      3. 「方法 + 场景」双命中已有标题或 slug 时跳过，避免换角度重发同题。
+    返回 (title, slug, category) 列表，按方法类别轮转以利多样性。
+    """
+    title_tokens = [t.replace('"', '').replace("'", "").strip() for t in existing_titles]
+    slug_tokens = [set(s.split("-")) for s in existing_slugs]
+    candidates = []
+    for method_id, method_cn, category in GEN_METHODS:
+        for context_id, context_cn in GEN_CONTEXTS:
+            # 已写过的「方法 × 场景」组合不再换角度重发
+            if any(method_cn in t and context_cn in t for t in title_tokens):
+                continue
+            if any(method_id in s and context_id in s for s in slug_tokens):
+                continue
+            for angle_id, angle_cn, phenomenon in GEN_ANGLES:
+                slug = f"{method_id}-{context_id}-{angle_id}"
+                if slug in existing_slugs:
+                    continue
+                title = f"{method_cn}做{context_cn}，{phenomenon}：{angle_cn}的受控实验"
+                if title in title_tokens:
+                    continue
+                candidates.append((title, slug, category))
+    # 按类别轮转排序：相邻候来自不同类别，凑 2 个不同领域时更容易命中
+    buckets = {}
+    for c in candidates:
+        buckets.setdefault(c[2], []).append(c)
+    ordered = []
+    while any(buckets.values()):
+        for cat in list(buckets):
+            if buckets[cat]:
+                ordered.append(buckets[cat].pop(0))
+    return ordered[:limit]
+
+
 def scan_recent_articles(n=10):
     """扫描最近n篇文章的标题（用于展示日志）"""
     articles = []
@@ -969,9 +1106,40 @@ def select_topics():
                 continue
             selected.append((title, slug, "runtime-free-scan"))
 
+    # ===== 最终层：写死池全部用尽时，不再靠人工每次自造主题 =====
+    # 用 方法 × 场景 × 实验角度 的组合空间现场生成候选，按磁盘已发布情况过滤。
+    # 组合空间（40×24×12=11520）远大于历史文章量，正常情况下不会枯竭。
+    if len(selected) < 2:
+        print("ℹ️ 写死主题池已用尽，启用运行时组合生成器（不再人工自造主题）")
+        generated = generate_topics(existing_slugs, existing_titles)
+        chosen_slugs = {s for _, s, _ in selected}
+        chosen_cats = {c for _, _, c in selected}
+        # 尽量让两题在类别、场景、实验角度三个维度都错开，避免同题换方法重发
+        def _tokens(slug):
+            return set(slug.split("-"))
+        def _overlap(slug, chosen):
+            toks = _tokens(slug)
+            return max((len(toks & _tokens(s)) for s in chosen), default=0)
+        for max_overlap, prefer_new_category in ((0, True), (0, False), (1, True), (99, False)):
+            for title, slug, category in generated:
+                if len(selected) >= 2:
+                    break
+                if slug in chosen_slugs:
+                    continue
+                if _overlap(slug, chosen_slugs) > max_overlap:
+                    continue
+                if prefer_new_category and category in chosen_cats:
+                    continue
+                selected.append((title, slug, category))
+                chosen_slugs.add(slug)
+                chosen_cats.add(category)
+
     # 保证最终恰好 2 个，且 slug 互不相同
     selected = selected[:2]
-    assert len(selected) == 2, f"未能选出2个主题，仅 {len(selected)} 个"
+    assert len(selected) == 2, (
+        f"未能选出2个主题，仅 {len(selected)} 个；"
+        "请检查 BLOG_DIR 是否指向正确目录，或扩充 GEN_METHODS/GEN_CONTEXTS"
+    )
     assert selected[0][1] != selected[1][1], "选出的两个主题 slug 重复！"
 
     print(f"\n✅ 选择的主题（已排除全部已有文章，共 {len(existing_slugs)} 篇）：")
