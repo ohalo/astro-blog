@@ -6,8 +6,6 @@
  * 列表每行现价/涨跌幅/60日 spark 由前端并行调 /api/stock 实时拉取（30s 会话缓存）。
  * 点击派发 dash:select 供 ChartPanel 联动。
  */
-const SEED = ['600519', '000858', '300750', '600036', '601318']
-const LS_KEY = 'qk-watchlist'
 ---
 
 <div class='qd-card qd-watch'>
@@ -187,10 +185,10 @@ const LS_KEY = 'qk-watchlist'
     else if (e.key === 'Enter') {
       e.preventDefault()
       const pick = srIdx >= 0 ? srItems[srIdx] : srItems[0]
-      if (pick) addFromSearch(pick.code, pick.name)
+      if (pick) addFromSearch(pick.code)
     } else if (e.key === 'Escape') { resEl.hidden = true }
   })
-  function addFromSearch(code: string, name: string) {
+  function addFromSearch(code: string) {
     let codes = load()
     if (!codes.includes(code)) { codes = [code, ...codes]; save(codes) }
     rows = codes.map((c) => ({ code: c, name: null, price: null, chgPct: null, spark: [] }))
@@ -202,7 +200,7 @@ const LS_KEY = 'qk-watchlist'
   resEl.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest('.qk-sr-item') as HTMLElement | null
     if (!b) return
-    addFromSearch(b.dataset.code!, b.dataset.name!)
+    addFromSearch(b.dataset.code!)
   })
   document.addEventListener('click', (e) => { if (!resEl.contains(e.target as Node) && e.target !== input) resEl.hidden = true })
 

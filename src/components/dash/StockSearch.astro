@@ -30,7 +30,6 @@
 <script>
   const input = document.getElementById('qk-gs-input') as HTMLInputElement
   const resEl = document.getElementById('qk-gs-res') as HTMLElement
-  const kbd = document.getElementById('qk-gs-kbd') as HTMLElement
   const box = document.getElementById('qk-gsearch') as HTMLElement
 
   type Hit = { code: string; market: string; name: string; kind: string }
@@ -93,7 +92,6 @@
   }
 
   const marketLabel = (m: string) => (m === 'sh' ? '沪' : m === 'sz' ? '深' : m === 'bj' ? '京' : m === 'hk' ? '港' : m === 'us' ? '美' : '')
-  const kindLabel = (k: string) => (k === 'ZS-A' ? '指数' : k?.startsWith('JJ') ? '基金' : k?.startsWith('LC') ? '理财' : '')
 
   function choose(code: string) {
     const codes = loadCodes()

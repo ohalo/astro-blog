@@ -21,12 +21,6 @@ const d = dict(locale)
 const categories = locale === 'en' ? stockLinkCategoriesEn : stockLinkCategories
 const statsData = locale === 'en' ? stockLinkStatsEn : stockLinkStats
 
-const headings = categories.map((c, i) => ({
-  depth: 2,
-  slug: c.id,
-  text: `${String(i + 1).padStart(2, '0')} ${c.name}`
-}))
-
 const allLinks = categories.flatMap((c) => c.links)
 const freeCount = allLinks.filter((l) => l.badge?.includes('免费') || l.badge?.includes('开源')).length
 const gatedCount = allLinks.filter((l) => l.badge && /开户|付费|申请|积分|注册/.test(l.badge)).length
@@ -85,6 +79,7 @@ const hostOf = (url: string) => {
     type='search'
     placeholder={d.links.searchPlaceholder}
     autocomplete='off'
+    data-count-template={d.links.matchCount}
   />
   <p id='link-match-count' class='mt-1.5 text-xs'></p>
 </div>
@@ -125,8 +120,10 @@ const hostOf = (url: string) => {
   {d.links.empty}
 </p>
 
-<script define:vars={{ countTemplate: d.links.matchCount }}>
+<script>
   const input = document.querySelector<HTMLInputElement>('#link-search')
+  // 计数模板改由 input 的 data-count-template 承载（原 define:vars 会触发 astro(4000) 提示）
+  const countTemplate = input?.dataset.countTemplate ?? ''
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-link-card]'))
   const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-link-section]'))
   const countEl = document.getElementById('link-match-count')

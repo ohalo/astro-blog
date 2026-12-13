@@ -75,7 +75,7 @@ const { initialCode = '600519' } = Astro.props
     const hi52 = w52.length ? Math.max(...w52.map((k) => k.h)) : (q.week52High ?? null)
     const lo52 = w52.length ? Math.min(...w52.map((k) => k.l)) : (q.week52Low ?? null)
     const avgVol5 = n >= 6 ? bars.slice(-6, -1).reduce((a, k) => a + k.v, 0) / 5 : null
-    const last = bars[n - 1], prev = bars[n - 2]
+    const last = bars[n - 1]
     const volRatio = last && avgVol5 ? last.v / avgVol5 : (q.volumeRatio || null)
     const rets: number[] = []
     for (let i = Math.max(1, n - 21); i < n; i++) {

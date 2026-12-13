@@ -15,13 +15,6 @@ interface Props {
 
 const { locale } = Astro.props
 const d = dict(locale)
-
-const headings = [
-  { depth: 2, slug: 'hobbies', text: d.about.hobbies },
-  { depth: 2, slug: 'tools', text: d.about.tools },
-  { depth: 2, slug: 'social-networks', text: d.about.social },
-  { depth: 2, slug: 'about-blog', text: d.about.aboutBlog }
-]
 ---
 
 <p class='hg-about-lead'>{d.about.intro}</p>

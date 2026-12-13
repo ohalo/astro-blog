@@ -49,7 +49,7 @@ async function getOne(code: string, market: string): Promise<Idx> {
 export const GET: APIRoute = async () => {
   const results = await Promise.allSettled(INDICES.map((i) => getOne(i.code, i.market)))
   const items = results
-    .map((r, i) => (r.status === 'fulfilled' ? r.value : null))
+    .map((r) => (r.status === 'fulfilled' ? r.value : null))
     .filter((x): x is Idx => x !== null)
   return new Response(JSON.stringify({ items, asOf: new Date().toISOString() }), {
     status: 200,

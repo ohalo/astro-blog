@@ -424,7 +424,7 @@
     renderCells(state.player);
   }
 
-  function fillHeroCard(idx, unit) {
+  function fillHeroCard(_idx, unit) {
     const spec = HEROES[unit.key];
     const type = WEAPON_TYPES[spec.wtype];
     const rate = spec.rate * (state.time < state.player.rateBuffUntil ? state.player.rateBuff : 1);
