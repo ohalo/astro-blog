@@ -42,6 +42,8 @@ if (needed.size) {
     {hits.map(({ path, index }) => {
       const prevSlug = index > 0 ? path.posts[index - 1] : undefined
       const nextSlug = index < path.posts.length - 1 ? path.posts[index + 1] : undefined
+      const prevTitle = prevSlug ? titles.get(prevSlug) : undefined
+      const nextTitle = nextSlug ? titles.get(nextSlug) : undefined
       const name = locale === 'en' ? path.titleEn : path.title
       return (
         <div class='flex flex-col gap-0.5'>
@@ -56,14 +58,14 @@ if (needed.size) {
           </div>
           {(prevSlug || nextSlug) && (
             <div class='flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-sm'>
-              {prevSlug && titles.has(prevSlug) && (
+              {prevTitle && (
                 <a href={`/blog/${prevSlug}`} class='lp-link lp-nav' data-astro-prefetch>
-                  {fill(L.hintPrev, { title: titles.get(prevSlug) })}
+                  {fill(L.hintPrev, { title: prevTitle })}
                 </a>
               )}
-              {nextSlug && titles.has(nextSlug) && (
+              {nextTitle && (
                 <a href={`/blog/${nextSlug}`} class='lp-link lp-nav' data-astro-prefetch>
-                  {fill(L.hintNext, { title: titles.get(nextSlug) })}
+                  {fill(L.hintNext, { title: nextTitle })}
                 </a>
               )}
             </div>

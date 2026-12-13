@@ -1,14 +1,14 @@
 ---
 import { type CollectionEntry, render } from 'astro:content'
 
-import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { getBlogPosts, sortPostsByDate } from '../../../libs/posts'
 import PostLayout from '@/layouts/BlogPost.astro'
 import { dict, getLocale } from '@/i18n'
 
 export const prerender = true
 
 export async function getStaticPaths() {
-  const posts = sortMDByDate(await getBlogCollection())
+  const posts = sortPostsByDate(await getBlogPosts())
   // 只有 frontmatter 标了 language: English 的文章才真正生成 /en/ 页面；
   // 其余全部输出重定向页指回中文原文，避免整站中文内容在 /en/ 下原样镜像一份
   // （2026-11 SEO 审计：旧逻辑让 4000+ 个未翻译 URL 与中文原文构成重复内容）。
@@ -36,7 +36,7 @@ const locale = getLocale(Astro.url.pathname)
 const d = dict(locale)
 ---
 
-<PostLayout {post} {posts} {headings} {remarkPluginFrontmatter} {locale}>
+<PostLayout {post} {posts} {headings} {remarkPluginFrontmatter}>
   <p class='not-prose mb-6 rounded-xl border bg-muted px-4 py-2.5 text-sm text-muted-foreground'>
     {d.post.originalNotice}
   </p>

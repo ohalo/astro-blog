@@ -189,6 +189,8 @@
           cache = { xs, ys }
           cacheKey = key
         }
+        // cache 由上方 if 块内赋值保证非空；TS 在 map 回调里会丢失收窄，先捕获为常量
+        const grid = cache
         const growth = { xs: [] as number[], ys: [] as number[] }
         for (let i = 0; i <= 160; i++) {
           const gf = (i / 160) * KELLY_F_MAX
@@ -280,7 +282,7 @@
               yAxisIndex: 1,
               showSymbol: false,
               step: 'middle',
-              data: cache.xs.map((x, i) => [x, cache.ys[i]]),
+              data: grid.xs.map((x, i) => [x, grid.ys[i]]),
               lineStyle: { color: '#e5484d', width: 1.5, type: 'dashed' },
               itemStyle: { color: '#e5484d' },
               areaStyle: { color: 'rgba(229,72,77,0.08)' },

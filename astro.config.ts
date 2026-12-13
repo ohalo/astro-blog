@@ -143,7 +143,12 @@ export default defineConfig({
       include: ['echarts/core', 'echarts/charts', 'echarts/components', 'echarts/renderers'],
       // astro-pure 的 utils 模块引用 Astro 虚拟模块 virtual:config，esbuild 预构建阶段无法解析，需标记为 external。
       // dev toolbar 的 astro:toolbar:internal 同样是虚拟模块，外部化避免 optimizeDeps 整体报错（会导致页面脚本/HMR 异常）。
-      esbuildOptions: { external: ['virtual:config', 'astro:toolbar:internal'] }
+      esbuildOptions: {
+        // Vite 7 的类型把 external 从 optimizeDeps.esbuildOptions 中 Omit，但运行时仍透传给 esbuild；
+        // 该行为经本地 dev 验证有效，故用类型断言放行（移除会破坏 dev 预构建）。
+        // @ts-expect-error vite 7 types omit `external` from esbuildOptions, runtime still passes it through
+        external: ['virtual:config', 'astro:toolbar:internal']
+      }
     }
   },
 

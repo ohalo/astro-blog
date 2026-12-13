@@ -30,7 +30,7 @@ interface Props {
 }
 
 const { page } = Astro.props
-const { tag } = Astro.params
+const tag = Astro.params.tag ?? ''
 const locale = getLocale(Astro.url.pathname)
 const d = dict(locale)
 
