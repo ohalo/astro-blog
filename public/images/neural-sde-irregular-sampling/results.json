@@ -1,0 +1,33 @@
+{
+  "n_transitions": 4000,
+  "n_train": 3000,
+  "n_test": 1000,
+  "dt_obs_mean": 0.025149,
+  "dt_obs_min": 0.01,
+  "dt_obs_max": 0.04,
+  "lin_drift_a": 0.058008,
+  "lin_drift_b": -1.941161,
+  "sig_const": 0.309962,
+  "nll_test_neural": -1.676336,
+  "nll_test_constant": -1.656484,
+  "nll_test_oracle": -1.678383,
+  "nll_train_neural": -1.648192,
+  "rmse_drift_neural": 0.128701,
+  "rmse_drift_constant": 0.07968,
+  "rmse_sigma_neural": 0.042035,
+  "nll_by_sparsity": [
+    -1.677139,
+    -1.675308,
+    -1.667926,
+    -1.650688
+  ],
+  "sparsity_levels": [
+    3000,
+    1500,
+    600,
+    300
+  ],
+  "extrap_sigma_abs_err": 0.225421,
+  "train_nll_start": -0.913145,
+  "train_nll_end": -1.648192
+}
