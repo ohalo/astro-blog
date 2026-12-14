@@ -1,0 +1,876 @@
+{
+  "设计": {
+    "beta_true": 1.5,
+    "SIG_X": 0.015,
+    "SIG_U": 0.02,
+    "REPS": 200,
+    "B": 200,
+    "BLOCK": 10,
+    "HOLD": 240,
+    "entry": 2.0,
+    "exit": 0.5,
+    "stop": 3.5,
+    "stop_loss": 0.6,
+    "se_cap": 0.113,
+    "seed": 20261214,
+    "se_probe": [
+      {
+        "spurious": false,
+        "T": 20,
+        "se_boot": 0.23026121854510898,
+        "se_boot_q90": 0.463953004323922,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": false,
+        "T": 40,
+        "se_boot": 0.19872640768691524,
+        "se_boot_q90": 0.32793143235497185,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": false,
+        "T": 60,
+        "se_boot": 0.14581174773246436,
+        "se_boot_q90": 0.22024985958325385,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": false,
+        "T": 100,
+        "se_boot": 0.09299911884456652,
+        "se_boot_q90": 0.15507789532609217,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": false,
+        "T": 200,
+        "se_boot": 0.04647725503245553,
+        "se_boot_q90": 0.08083409462521733,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": false,
+        "T": 400,
+        "se_boot": 0.025183453050530262,
+        "se_boot_q90": 0.03948918455169544,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": true,
+        "T": 20,
+        "se_boot": 0.26721656020325957,
+        "se_boot_q90": 0.5149025483242481,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": true,
+        "T": 40,
+        "se_boot": 0.26150129725066795,
+        "se_boot_q90": 0.5243378771338754,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": true,
+        "T": 60,
+        "se_boot": 0.23962684600401285,
+        "se_boot_q90": 0.4973976369475147,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": true,
+        "T": 100,
+        "se_boot": 0.19006181832050378,
+        "se_boot_q90": 0.425759133638126,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": true,
+        "T": 200,
+        "se_boot": 0.15822045597007012,
+        "se_boot_q90": 0.32315133536973656,
+        "se_plug": 0.0
+      },
+      {
+        "spurious": true,
+        "T": 400,
+        "se_boot": 0.10785275582061261,
+        "se_boot_q90": 0.2575392258690958,
+        "se_plug": 0.0
+      }
+    ]
+  },
+  "exp1_T_scan": [
+    {
+      "spurious": false,
+      "T": 20,
+      "plug": {
+        "sharpe": -1.7817840150140214,
+        "cum": -23.672975168954434,
+        "trades": 59.5,
+        "stops": 46.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -1.7650182557305187,
+        "cum": -24.408905773891817,
+        "trades": 60.5,
+        "stops": 48.5,
+        "opened_rate": 1.0,
+        "se": 0.21822548272527253
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.1,
+        "se": 0.21822548272527253
+      }
+    },
+    {
+      "spurious": false,
+      "T": 40,
+      "plug": {
+        "sharpe": 1.532227352133452,
+        "cum": 9.998493902588324,
+        "trades": 31.0,
+        "stops": 7.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 1.4430105757080098,
+        "cum": 11.405079621166403,
+        "trades": 34.0,
+        "stops": 8.5,
+        "opened_rate": 1.0,
+        "se": 0.17874576027963224
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.185,
+        "se": 0.17874576027963224
+      }
+    },
+    {
+      "spurious": false,
+      "T": 60,
+      "plug": {
+        "sharpe": 2.3558573882043286,
+        "cum": 14.186578162814797,
+        "trades": 24.5,
+        "stops": 2.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 2.4428729676730514,
+        "cum": 14.605317482403532,
+        "trades": 26.5,
+        "stops": 2.0,
+        "opened_rate": 1.0,
+        "se": 0.14195345317593444
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.275,
+        "se": 0.14195345317593444
+      }
+    },
+    {
+      "spurious": false,
+      "T": 100,
+      "plug": {
+        "sharpe": 2.730456943743337,
+        "cum": 16.278427893926008,
+        "trades": 21.0,
+        "stops": 1.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 2.741549396855227,
+        "cum": 18.129078074556944,
+        "trades": 23.0,
+        "stops": 1.0,
+        "opened_rate": 1.0,
+        "se": 0.09432328579008284
+      },
+      "filter": {
+        "sharpe": 2.2140232932917376,
+        "cum": 12.362188249239782,
+        "trades": 17.0,
+        "stops": 0.0,
+        "opened_rate": 0.68,
+        "se": 0.09432328579008284
+      }
+    },
+    {
+      "spurious": false,
+      "T": 200,
+      "plug": {
+        "sharpe": 2.897155889138121,
+        "cum": 15.85200070127365,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 2.939852722152745,
+        "cum": 17.204196090772548,
+        "trades": 17.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05047244005002573
+      },
+      "filter": {
+        "sharpe": 2.8823096393037186,
+        "cum": 15.639034921485624,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 0.98,
+        "se": 0.05047244005002573
+      }
+    },
+    {
+      "spurious": false,
+      "T": 400,
+      "plug": {
+        "sharpe": 2.989439142610796,
+        "cum": 14.629519545778475,
+        "trades": 14.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 3.0013629665704498,
+        "cum": 15.329207851264984,
+        "trades": 14.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.026914200947225866
+      },
+      "filter": {
+        "sharpe": 2.989439142610796,
+        "cum": 14.629519545778475,
+        "trades": 14.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.026914200947225866
+      }
+    },
+    {
+      "spurious": true,
+      "T": 20,
+      "plug": {
+        "sharpe": -6.171692509469688,
+        "cum": -69.9731136499914,
+        "trades": 119.5,
+        "stops": 119.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -5.991312839507708,
+        "cum": -69.62806364302217,
+        "trades": 120.0,
+        "stops": 119.0,
+        "opened_rate": 1.0,
+        "se": 0.24124466094857144
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.11,
+        "se": 0.24124466094857144
+      }
+    },
+    {
+      "spurious": true,
+      "T": 40,
+      "plug": {
+        "sharpe": -7.603402650698871,
+        "cum": -67.44473940537807,
+        "trades": 118.5,
+        "stops": 118.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -7.3466328185788585,
+        "cum": -66.95517140113145,
+        "trades": 119.0,
+        "stops": 118.5,
+        "opened_rate": 1.0,
+        "se": 0.2729745479301347
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.105,
+        "se": 0.2729745479301347
+      }
+    },
+    {
+      "spurious": true,
+      "T": 60,
+      "plug": {
+        "sharpe": -8.188859983347172,
+        "cum": -65.38492044865963,
+        "trades": 115.0,
+        "stops": 114.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -7.909059293631712,
+        "cum": -66.35453426251735,
+        "trades": 116.0,
+        "stops": 115.0,
+        "opened_rate": 1.0,
+        "se": 0.24474744189581188
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.075,
+        "se": 0.24474744189581188
+      }
+    },
+    {
+      "spurious": true,
+      "T": 100,
+      "plug": {
+        "sharpe": -8.581600595118134,
+        "cum": -57.157966647635135,
+        "trades": 97.5,
+        "stops": 96.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -8.573522955514989,
+        "cum": -58.73928236585315,
+        "trades": 99.5,
+        "stops": 98.0,
+        "opened_rate": 1.0,
+        "se": 0.21303802266785585
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.14,
+        "se": 0.21303802266785585
+      }
+    },
+    {
+      "spurious": true,
+      "T": 200,
+      "plug": {
+        "sharpe": -5.61053003380097,
+        "cum": -29.082605305768688,
+        "trades": 49.0,
+        "stops": 45.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -5.8707861683437885,
+        "cum": -31.129361849861862,
+        "trades": 56.0,
+        "stops": 51.5,
+        "opened_rate": 1.0,
+        "se": 0.14905614602020983
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.285,
+        "se": 0.14905614602020983
+      }
+    },
+    {
+      "spurious": true,
+      "T": 400,
+      "plug": {
+        "sharpe": -0.8012624427480568,
+        "cum": -1.173082190272193,
+        "trades": 6.5,
+        "stops": 3.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -0.7976779099747695,
+        "cum": -1.2152670216500019,
+        "trades": 7.5,
+        "stops": 5.0,
+        "opened_rate": 1.0,
+        "se": 0.11443522982986526
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.48,
+        "se": 0.11443522982986526
+      }
+    }
+  ],
+  "exp3_cost_scan": [
+    {
+      "spurious": false,
+      "cost_bp": 0.0,
+      "plug": {
+        "sharpe": 2.9724431197239904,
+        "cum": 16.808191844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 2.9724431197239904,
+        "cum": 16.808191844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05008952862361758
+      }
+    },
+    {
+      "spurious": false,
+      "cost_bp": 1.0,
+      "plug": {
+        "sharpe": 2.972246934784197,
+        "cum": 16.806591844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 2.972246934784197,
+        "cum": 16.806591844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05008952862361758
+      }
+    },
+    {
+      "spurious": false,
+      "cost_bp": 2.0,
+      "plug": {
+        "sharpe": 2.972050719418106,
+        "cum": 16.804991844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 2.972050719418106,
+        "cum": 16.804991844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05008952862361758
+      }
+    },
+    {
+      "spurious": false,
+      "cost_bp": 5.0,
+      "plug": {
+        "sharpe": 2.9714618907608696,
+        "cum": 16.800191844494297,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 2.9714618907608696,
+        "cum": 16.800191844494297,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05008952862361758
+      }
+    },
+    {
+      "spurious": false,
+      "cost_bp": 10.0,
+      "plug": {
+        "sharpe": 2.9704799011287664,
+        "cum": 16.792191844494297,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 2.9704799011287664,
+        "cum": 16.792191844494297,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05008952862361758
+      }
+    },
+    {
+      "spurious": false,
+      "cost_bp": 20.0,
+      "plug": {
+        "sharpe": 2.9685136398046676,
+        "cum": 16.776191844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 2.9685136398046676,
+        "cum": 16.776191844494296,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.05008952862361758
+      }
+    },
+    {
+      "spurious": true,
+      "cost_bp": 0.0,
+      "plug": {
+        "sharpe": -6.847995824895101,
+        "cum": -35.55984932737821,
+        "trades": 62.5,
+        "stops": 60.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.3,
+        "se": 0.16546759537036637
+      }
+    },
+    {
+      "spurious": true,
+      "cost_bp": 1.0,
+      "plug": {
+        "sharpe": -6.849403645714682,
+        "cum": -35.56599932737821,
+        "trades": 62.5,
+        "stops": 60.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.3,
+        "se": 0.16546759537036637
+      }
+    },
+    {
+      "spurious": true,
+      "cost_bp": 2.0,
+      "plug": {
+        "sharpe": -6.850811471020682,
+        "cum": -35.57214932737821,
+        "trades": 62.5,
+        "stops": 60.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.3,
+        "se": 0.16546759537036637
+      }
+    },
+    {
+      "spurious": true,
+      "cost_bp": 5.0,
+      "plug": {
+        "sharpe": -6.8550349731110565,
+        "cum": -35.59059932737821,
+        "trades": 62.5,
+        "stops": 60.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.3,
+        "se": 0.16546759537036637
+      }
+    },
+    {
+      "spurious": true,
+      "cost_bp": 10.0,
+      "plug": {
+        "sharpe": -6.862074226023374,
+        "cum": -35.62134932737821,
+        "trades": 62.5,
+        "stops": 60.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.3,
+        "se": 0.16546759537036637
+      }
+    },
+    {
+      "spurious": true,
+      "cost_bp": 20.0,
+      "plug": {
+        "sharpe": -6.876153008568105,
+        "cum": -35.68284932737821,
+        "trades": 62.5,
+        "stops": 60.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.3,
+        "se": 0.16546759537036637
+      }
+    }
+  ],
+  "exp4_phi_scan": [
+    {
+      "phi": 0.2,
+      "plug": {
+        "sharpe": 2.8495160336385625,
+        "cum": 26.789086288608612,
+        "trades": 24.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 2.8758794885512824,
+        "cum": 27.56698162958549,
+        "trades": 24.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.021410419807500847
+      },
+      "filter": {
+        "sharpe": 2.8495160336385625,
+        "cum": 26.789086288608612,
+        "trades": 24.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.021410419807500847
+      }
+    },
+    {
+      "phi": 0.5,
+      "plug": {
+        "sharpe": 3.2110916702448966,
+        "cum": 21.91692217442325,
+        "trades": 20.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 3.2223417420081786,
+        "cum": 23.015444507161565,
+        "trades": 22.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.031718230187346166
+      },
+      "filter": {
+        "sharpe": 3.2110916702448966,
+        "cum": 21.91692217442325,
+        "trades": 20.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.031718230187346166
+      }
+    },
+    {
+      "phi": 0.7,
+      "plug": {
+        "sharpe": 2.852541683875604,
+        "cum": 16.148075887212563,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 2.8061484209864904,
+        "cum": 16.948751008813854,
+        "trades": 18.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.04755350533081007
+      },
+      "filter": {
+        "sharpe": 2.843133574111551,
+        "cum": 16.06317585767613,
+        "trades": 16.0,
+        "stops": 0.0,
+        "opened_rate": 0.995,
+        "se": 0.04755350533081007
+      }
+    },
+    {
+      "phi": 0.9,
+      "plug": {
+        "sharpe": 1.5816089589607736,
+        "cum": 5.921408009968216,
+        "trades": 11.0,
+        "stops": 1.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 1.5670754363786166,
+        "cum": 6.292192090930293,
+        "trades": 12.0,
+        "stops": 1.0,
+        "opened_rate": 1.0,
+        "se": 0.0926713210416072
+      },
+      "filter": {
+        "sharpe": 0.7259652465012248,
+        "cum": 2.4151052639782917,
+        "trades": 8.0,
+        "stops": 0.0,
+        "opened_rate": 0.675,
+        "se": 0.0926713210416072
+      }
+    },
+    {
+      "phi": 0.98,
+      "plug": {
+        "sharpe": -0.4187973495977103,
+        "cum": -1.4947293641281074,
+        "trades": 13.0,
+        "stops": 8.5,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": -0.6564442385606758,
+        "cum": -2.5451069539783946,
+        "trades": 15.0,
+        "stops": 11.0,
+        "opened_rate": 1.0,
+        "se": 0.16994758901431817
+      },
+      "filter": {
+        "sharpe": 0.0,
+        "cum": 0.0,
+        "trades": 0.0,
+        "stops": 0.0,
+        "opened_rate": 0.23,
+        "se": 0.16994758901431817
+      }
+    }
+  ],
+  "exp5_heavy_scan": [
+    {
+      "heavy": false,
+      "plug": {
+        "sharpe": 2.964407653873998,
+        "cum": 16.695167634898876,
+        "trades": 16.5,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 3.0449520906709853,
+        "cum": 17.407340844697536,
+        "trades": 18.0,
+        "stops": 0.0,
+        "opened_rate": 1.0,
+        "se": 0.04861413937506105
+      },
+      "filter": {
+        "sharpe": 2.964407653873998,
+        "cum": 16.695167634898876,
+        "trades": 16.5,
+        "stops": 0.0,
+        "opened_rate": 0.995,
+        "se": 0.04861413937506105
+      }
+    },
+    {
+      "heavy": true,
+      "plug": {
+        "sharpe": 2.819021272202893,
+        "cum": 16.69555378555765,
+        "trades": 17.0,
+        "stops": 1.0,
+        "opened_rate": 1.0,
+        "se": 0.0
+      },
+      "boot": {
+        "sharpe": 2.819867278058524,
+        "cum": 17.488887800247227,
+        "trades": 17.0,
+        "stops": 1.0,
+        "opened_rate": 1.0,
+        "se": 0.04747283537104704
+      },
+      "filter": {
+        "sharpe": 2.812049986200045,
+        "cum": 16.69555378555765,
+        "trades": 17.0,
+        "stops": 1.0,
+        "opened_rate": 0.985,
+        "se": 0.04747283537104704
+      }
+    }
+  ]
+}
