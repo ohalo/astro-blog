@@ -54,12 +54,13 @@ const { initialCode = '600519' } = Astro.props
   interface Quote {
     code: string; name: string; market: string; price: number; prevClose: number; open: number
     high: number; low: number; change: number; changePct: number; volume: number; amount: number
-    turnover: number; pb: number; peTTM: number | null; volumeRatio: number
+    turnover: number; pb: number; peTTM: number | null; peStatic?: number | null; volumeRatio: number
+    floatShares?: number; totalShares?: number
     week52High: number | null; week52Low: number | null; time: string; kline: Bar[]
   }
   interface Payload {
     code: string; name: string; market: string; tradeDate?: string
-    meta: { price: number; prevClose: number; open: number; high: number; low: number; chg?: number | null; chgPct?: number | null; volume: number; amount: number; turn: number; pe: number | null; pb: number | null }
+    meta: { price: number; prevClose: number; open: number; high: number; low: number; chg?: number | null; chgPct?: number | null; volume: number; amount: number; turn: number; pe: number | null; peStatic?: number | null; pb: number | null; floatShares?: number; totalShares?: number }
     stats: { hi52: number | null; lo52: number | null; avgVol5: number | null; volRatio: number | null; vol20Ann: number | null; mom20: number | null; ddFromHi52: number | null; pePct: null; rsi: number | null; atrPct: number | null; mdd: number | null; sharpe: number | null; ma5: number | null; ma10: number | null; ma20: number | null; maBull: boolean | null }
     kline: Bar[] // 日线（已含 ohlcv），周/月/年由前端聚合
   }
@@ -145,7 +146,8 @@ const { initialCode = '600519' } = Astro.props
       meta: {
         price: q.price, prevClose: q.prevClose, open: q.open, high: q.high, low: q.low,
         chg: q.change, chgPct: q.changePct,
-        volume: q.volume, amount: q.amount, turn: q.turnover, pe: q.peTTM, pb: q.pb
+        volume: q.volume, amount: q.amount, turn: q.turnover, pe: q.peTTM, peStatic: q.peStatic ?? null, pb: q.pb,
+        floatShares: q.floatShares, totalShares: q.totalShares
       },
       stats: {
         hi52, lo52, avgVol5: avgVol5 ? Math.round(avgVol5) : null, volRatio,
@@ -271,7 +273,8 @@ const { initialCode = '600519' } = Astro.props
       ;($('ka-rsi-mark') as HTMLElement).style.left = `${Math.min(100, Math.max(0, s.rsi))}%`
       ;($('ka-rsi-val') as HTMLElement).textContent = s.rsi.toFixed(1)
     }
-    $('ka-pe').innerHTML = kv([['PE-TTM', m.pe == null ? '--' : (m.pe as number).toFixed(2)], ['PB', m.pb == null ? '--' : (m.pb as number).toFixed(2)], ['PE历史分位', s.pePct == null ? '实时无' : pct(s.pePct, 1)]])
+    const shares = (n?: number | null) => n == null || !Number.isFinite(n) || n <= 0 ? '--' : n >= 1e8 ? `${(n / 1e8).toFixed(2)} 亿股` : `${Math.round(n / 1e4).toLocaleString('zh-CN')} 万股`
+    $('ka-pe').innerHTML = kv([['PE-TTM', m.pe == null ? '--' : (m.pe as number).toFixed(2)], ['PE静态', m.peStatic == null ? '--' : (m.peStatic as number).toFixed(2)], ['PB', m.pb == null ? '--' : (m.pb as number).toFixed(2)], ['总股本', shares(m.totalShares)], ['流通股本', shares(m.floatShares)], ['PE历史分位', s.pePct == null ? '实时无' : pct(s.pePct, 1)]])
   }
 
   /* ---------- 图表 ---------- */

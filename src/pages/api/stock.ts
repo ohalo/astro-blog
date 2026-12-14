@@ -8,7 +8,7 @@
  *   导致 kline=[] / fundFlow=null，页面上 K线与资金流向整体消失。
  *   现改为多源冗余：
  *     - K线    ：腾讯 web.ifzq.gtimg.cn（主） → 新浪 money.finance.sina.com.cn（备）
- *     - 资金流 ：新浪 vip.stock.finance.sina.com.cn（主） → 东方财富 push2（备）
+ *     - 资金流 ：东方财富 push2（主） → 新浪 vip.stock.finance.sina.com.cn（备）
  *     - 52周高低：由 250 日 K线本地计算（不再依赖上游字段）
  *     - 行业   ：东方财富 datacenter-web（主，尽力而为，失败降级为 null）
  */
@@ -44,6 +44,8 @@ interface StockResult {
   totalCap: number // 元
   pb: number
   peTTM: number | null
+  peStatic: number | null
+  floatShares: number
   limitUp: number
   limitDown: number
   volumeRatio: number
@@ -52,7 +54,7 @@ interface StockResult {
   week52Low: number | null
   industry: string | null
   time: string // YYYYMMDDHHMMSS
-  kline: KlineDaily[] // 近 60 日 K 线（OHLC + 成交量）
+  kline: KlineDaily[] // 近 250 日 K 线（前复权，OHLC + 成交量）
   fundFlow: {
     main: number // 主力净流入 元
     huge: number // 超大单 元
@@ -139,10 +141,15 @@ async function getQuote(code: string, prefix: string) {
   const a = m[1].split('~')
   const num = (s: string | undefined, d = 0) =>
     s === undefined || s === '' ? d : Number(s)
+  const nullableNum = (s: string | undefined): number | null =>
+    s === undefined || s === '' ? null : Number(s)
   if (!a[1] || !a[3]) throw new Error('行情返回为空，代码可能不存在')
   const price = num(a[3])
   const totalCap = num(a[45]) * 1e8 // 亿 → 元
-  const totalShares = price > 0 ? totalCap / price : 0
+  const totalSharesFallback = price > 0 ? totalCap / price : 0
+  // 总股本/流通股本直接取腾讯股本字段（股）；缺失时退回市值推算
+  const totalShares = a[72] && Number(a[72]) > 0 ? Number(a[72]) : totalSharesFallback
+  const floatShares = a[73] && Number(a[73]) > 0 ? Number(a[73]) : price > 0 ? num(a[44]) * 1e8 / price : 0
   return {
     name: a[1]?.trim() || '',
     code: a[2] || code,
@@ -160,10 +167,12 @@ async function getQuote(code: string, prefix: string) {
     floatCap: num(a[44]) * 1e8, // 亿 → 元
     totalCap,
     pb: num(a[46]),
-    peTTM: a[39] === '' || a[39] === undefined ? null : num(a[39]),
+    peTTM: nullableNum(a[39]),
+    peStatic: nullableNum(a[70]),
     limitUp: num(a[47]),
     limitDown: num(a[48]),
     volumeRatio: num(a[49]),
+    floatShares,
     totalShares,
     time: a[30] || ''
   }
@@ -256,7 +265,7 @@ async function getFundFlowSina(code: string, prefix: string) {
 async function getFundFlowEM(secid: string) {
   const j = await fetchJSON(
     `https://push2.eastmoney.com/api/qt/stock/fflow/kline/get?lmt=1&klt=1&secid=${secid}` +
-      `&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65`,
+      `&fields1=f1,f2,f3,f7&fields2=f51,f52,f53,f54,f55,f56`,
     'https://quote.eastmoney.com/'
   )
   const k = j?.data?.klines?.[0]
@@ -273,14 +282,14 @@ async function getFundFlowEM(secid: string) {
 
 async function getFundFlow(code: string, prefix: string, secid: string) {
   try {
-    const f = await getFundFlowSina(code, prefix)
-    if (f) return { data: f, source: 'sina' }
+    const f = await getFundFlowEM(secid)
+    if (f) return { data: f, source: 'eastmoney' }
   } catch {
     /* fall through */
   }
   try {
-    const f = await getFundFlowEM(secid)
-    if (f) return { data: f, source: 'eastmoney' }
+    const f = await getFundFlowSina(code, prefix)
+    if (f) return { data: f, source: 'sina' }
   } catch {
     /* fall through */
   }

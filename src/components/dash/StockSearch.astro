@@ -5,9 +5,25 @@
  * 行为：回车或点击结果 → 加入自选（localStorage）并切换主图到该股。
  * 数据源：/api/stock-search（腾讯 smartbox 代理）。
  */
+const locale = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/') ? 'en' : 'zh'
+const copy = locale === 'en'
+  ? {
+      searchPlaceholder: 'Search stocks: code / name / pinyin',
+      searchLabel: 'Search stocks',
+      resultsLabel: 'Search results',
+      empty: (query: string) => `No matching stock for "${query}"`,
+      unavailable: 'Search is temporarily unavailable (/api/stock-search requires outbound access)'
+    }
+  : {
+      searchPlaceholder: '搜索股票：代码 / 名称 / 拼音',
+      searchLabel: '搜索股票',
+      resultsLabel: '搜索结果',
+      empty: (query: string) => `没有匹配「${query}」的股票`,
+      unavailable: '搜索服务暂时不可用（/api/stock-search 需可出网）'
+    }
 ---
 
-<div class='qd-gsearch' id='qk-gsearch'>
+<div class='qd-gsearch' id='qk-gsearch' data-dash-locale={locale}>
   <div class='qd-gs-box'>
     <svg class='qd-gs-icon' viewBox='0 0 24 24' width='15' height='15' aria-hidden='true'>
       <path fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' d='M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.35-4.35'/>
@@ -15,22 +31,23 @@
     <input
       id='qk-gs-input'
       type='search'
-      placeholder='搜索股票：代码 / 名称 / 拼音'
+      placeholder={copy.searchPlaceholder}
       autocomplete='off'
-      aria-label='搜索股票'
+      aria-label={copy.searchLabel}
       role='combobox'
       aria-expanded='false'
       aria-controls='qk-gs-res'
     />
     <kbd class='qd-gs-kbd' id='qk-gs-kbd'>/</kbd>
   </div>
-  <div class='qd-gs-res' id='qk-gs-res' hidden role='listbox' aria-label='搜索结果'></div>
+  <div class='qd-gs-res' id='qk-gs-res' hidden role='listbox' aria-label={copy.resultsLabel}></div>
 </div>
 
 <script>
   const input = document.getElementById('qk-gs-input') as HTMLInputElement
   const resEl = document.getElementById('qk-gs-res') as HTMLElement
   const box = document.getElementById('qk-gsearch') as HTMLElement
+  const isEn = box.dataset.dashLocale === 'en'
 
   type Hit = { code: string; market: string; name: string; kind: string }
   let items: Hit[] = []
@@ -69,7 +86,7 @@
       items = list
       idx = list.length ? 0 : -1
       if (!list.length) {
-        resEl.innerHTML = `<div class='qd-gs-empty'>没有匹配「${esc(v)}」的股票</div>`
+        resEl.innerHTML = `<div class='qd-gs-empty'>${esc(isEn ? `No matching stock for "${v}"` : `没有匹配「${v}」的股票`)}</div>`
         resEl.hidden = false
         input.setAttribute('aria-expanded', 'true')
         return
@@ -86,7 +103,7 @@
       resEl.hidden = false
       input.setAttribute('aria-expanded', 'true')
     } catch {
-      resEl.innerHTML = `<div class='qd-gs-empty'>搜索服务暂时不可用（/api/stock-search 需可出网）</div>`
+      resEl.innerHTML = `<div class='qd-gs-empty'>${esc(isEn ? 'Search is temporarily unavailable (/api/stock-search requires outbound access)' : '搜索服务暂时不可用（/api/stock-search 需可出网）')}</div>`
       resEl.hidden = false
     }
   }
