@@ -1,0 +1,124 @@
+{
+  "call_delta_exact": 0.63683065,
+  "digital_delta_exact": 0.01876202,
+  "call_convergence": [
+    {
+      "n": 2000,
+      "malliavin": 0.670532,
+      "pathwise": 0.631053,
+      "fd": 0.631053
+    },
+    {
+      "n": 8000,
+      "malliavin": 0.646475,
+      "pathwise": 0.632488,
+      "fd": 0.632507
+    },
+    {
+      "n": 32000,
+      "malliavin": 0.638944,
+      "pathwise": 0.63951,
+      "fd": 0.639494
+    },
+    {
+      "n": 128000,
+      "malliavin": 0.645491,
+      "pathwise": 0.639729,
+      "fd": 0.639733
+    }
+  ],
+  "digital_convergence": [
+    {
+      "n": 2000,
+      "malliavin": 0.019132,
+      "pathwise": 0.0,
+      "fd": 0.047561
+    },
+    {
+      "n": 8000,
+      "malliavin": 0.019001,
+      "pathwise": 0.0,
+      "fd": 0.029726
+    },
+    {
+      "n": 32000,
+      "malliavin": 0.018666,
+      "pathwise": 0.0,
+      "fd": 0.007431
+    },
+    {
+      "n": 128000,
+      "malliavin": 0.018948,
+      "pathwise": 0.0,
+      "fd": 0.017092
+    }
+  ],
+  "moneyness_se": [
+    {
+      "K": 70.0,
+      "malliavin_se": 0.00018036,
+      "call_pathwise_se": 0.00102172,
+      "digital_true_delta": 0.002927
+    },
+    {
+      "K": 85.0,
+      "malliavin_se": 0.00014143,
+      "call_pathwise_se": 0.00174518,
+      "digital_true_delta": 0.011939
+    },
+    {
+      "K": 95.0,
+      "malliavin_se": 0.00011897,
+      "call_pathwise_se": 0.00221498,
+      "digital_true_delta": 0.01747
+    },
+    {
+      "K": 100.0,
+      "malliavin_se": 0.0001144,
+      "call_pathwise_se": 0.00235601,
+      "digital_true_delta": 0.018762
+    },
+    {
+      "K": 105.0,
+      "malliavin_se": 0.00011394,
+      "call_pathwise_se": 0.00242248,
+      "digital_true_delta": 0.018891
+    },
+    {
+      "K": 115.0,
+      "malliavin_se": 0.00011724,
+      "call_pathwise_se": 0.00233625,
+      "digital_true_delta": 0.016322
+    },
+    {
+      "K": 130.0,
+      "malliavin_se": 0.00010998,
+      "call_pathwise_se": 0.00185425,
+      "digital_true_delta": 0.009662
+    }
+  ],
+  "antithetic": {
+    "plain_se": 0.0001397398,
+    "anti_se": 0.0001033585,
+    "paired_se": 0.0001033585,
+    "ratio": 1.351991
+  },
+  "gamma": {
+    "exact": 0.01876202,
+    "estimate": 0.01868691,
+    "convergence": [
+      {
+        "n": 5000,
+        "gamma": 0.01723442
+      },
+      {
+        "n": 20000,
+        "gamma": 0.01814877
+      },
+      {
+        "n": 80000,
+        "gamma": 0.01868691
+      }
+    ]
+  }
+}
