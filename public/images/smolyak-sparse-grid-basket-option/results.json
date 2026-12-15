@@ -1,0 +1,210 @@
+{
+  "sobol_reference_d3": 8.45787309,
+  "sobol_reference_d5": 7.96829088,
+  "smooth_reference_d3": 9.3816547,
+  "node_counts": [
+    {
+      "d": 2,
+      "q": 7,
+      "smolyak": 231,
+      "full_tensor": 169
+    },
+    {
+      "d": 3,
+      "q": 7,
+      "smolyak": 543,
+      "full_tensor": 2197
+    },
+    {
+      "d": 5,
+      "q": 9,
+      "smolyak": 3206,
+      "full_tensor": 371293
+    },
+    {
+      "d": 8,
+      "q": 11,
+      "smolyak": 2725,
+      "full_tensor": 815730721
+    },
+    {
+      "d": 10,
+      "q": 13,
+      "smolyak": 5146,
+      "full_tensor": 137858491849
+    }
+  ],
+  "convergence": [
+    {
+      "d": 3,
+      "q": 3,
+      "nodes": 1,
+      "price": 2.896925,
+      "abs_error": 5.560948
+    },
+    {
+      "d": 3,
+      "q": 4,
+      "nodes": 10,
+      "price": 9.524741,
+      "abs_error": 1.066868
+    },
+    {
+      "d": 3,
+      "q": 5,
+      "nodes": 52,
+      "price": 8.690481,
+      "abs_error": 0.232608
+    },
+    {
+      "d": 3,
+      "q": 6,
+      "nodes": 189,
+      "price": 8.573628,
+      "abs_error": 0.115755
+    },
+    {
+      "d": 3,
+      "q": 7,
+      "nodes": 543,
+      "price": 8.495712,
+      "abs_error": 0.037839
+    },
+    {
+      "d": 5,
+      "q": 5,
+      "nodes": 1,
+      "price": 2.896925,
+      "abs_error": 5.071366
+    },
+    {
+      "d": 5,
+      "q": 6,
+      "nodes": 16,
+      "price": 9.544449,
+      "abs_error": 1.576159
+    },
+    {
+      "d": 5,
+      "q": 7,
+      "nodes": 131,
+      "price": 7.609498,
+      "abs_error": 0.358792
+    },
+    {
+      "d": 5,
+      "q": 8,
+      "nodes": 736,
+      "price": 7.875851,
+      "abs_error": 0.09244
+    },
+    {
+      "d": 5,
+      "q": 9,
+      "nodes": 3206,
+      "price": 7.896371,
+      "abs_error": 0.07192
+    }
+  ],
+  "kink_smooth": [
+    {
+      "q": 3,
+      "nodes": 1,
+      "kink_price": 2.896925,
+      "smooth_price": 4.962406
+    },
+    {
+      "q": 4,
+      "nodes": 10,
+      "kink_price": 9.524741,
+      "smooth_price": 9.939641
+    },
+    {
+      "q": 5,
+      "nodes": 52,
+      "kink_price": 8.690481,
+      "smooth_price": 9.405653
+    },
+    {
+      "q": 6,
+      "nodes": 189,
+      "kink_price": 8.573628,
+      "smooth_price": 9.377497
+    },
+    {
+      "q": 7,
+      "nodes": 543,
+      "kink_price": 8.495712,
+      "smooth_price": 9.376151
+    },
+    {
+      "q": 8,
+      "nodes": 1320,
+      "kink_price": 8.421494,
+      "smooth_price": 9.377999
+    }
+  ],
+  "dimension_scaling": [
+    {
+      "d": 2,
+      "nodes": 231,
+      "sparse_error": 0.125997,
+      "qmc_error": 0.109872,
+      "mc_error": 0.927271
+    },
+    {
+      "d": 3,
+      "nodes": 543,
+      "sparse_error": 0.037839,
+      "qmc_error": 0.019212,
+      "mc_error": 0.025219
+    },
+    {
+      "d": 5,
+      "nodes": 3206,
+      "sparse_error": 0.07192,
+      "qmc_error": 0.02335,
+      "mc_error": 0.04578
+    },
+    {
+      "d": 8,
+      "nodes": 2725,
+      "sparse_error": 0.409784,
+      "qmc_error": 0.005619,
+      "mc_error": 0.222114
+    },
+    {
+      "d": 10,
+      "nodes": 5146,
+      "sparse_error": 0.297575,
+      "qmc_error": 0.013269,
+      "mc_error": 0.04203
+    }
+  ],
+  "correlation_scan": [
+    {
+      "rho": 0.0,
+      "price": 6.372445,
+      "reference": 6.471346,
+      "abs_error": 0.098901
+    },
+    {
+      "rho": 0.3,
+      "price": 7.609498,
+      "reference": 7.968797,
+      "abs_error": 0.359298
+    },
+    {
+      "rho": 0.6,
+      "price": 9.03305,
+      "reference": 9.1441,
+      "abs_error": 0.11105
+    },
+    {
+      "rho": 0.9,
+      "price": 9.966162,
+      "reference": 10.144562,
+      "abs_error": 0.1784
+    }
+  ]
+}
