@@ -1,0 +1,96 @@
+{
+  "config": {
+    "M": 100,
+    "M_TRUE": 10,
+    "M_FALSE": 90,
+    "T": 120,
+    "H": 60,
+    "B": 2000,
+    "BLK": 4,
+    "N_EP": 20,
+    "PHI_TRUE": 0.8,
+    "SIG": 0.02,
+    "ALPHA": 0.05
+  },
+  "methods": {
+    "naive": {
+      "mean_fp": 3.8,
+      "mean_tp": 9.65,
+      "fwer": 0.95,
+      "fdr": 0.2825278810408922,
+      "power": 0.9650000000000001
+    },
+    "bonferroni": {
+      "mean_fp": 0.0,
+      "mean_tp": 0.55,
+      "fwer": 0.0,
+      "fdr": 0.0,
+      "power": 0.05500000000000001
+    },
+    "bh": {
+      "mean_fp": 0.05,
+      "mean_tp": 1.55,
+      "fwer": 0.05,
+      "fdr": 0.03125,
+      "power": 0.155
+    },
+    "maxt": {
+      "mean_fp": 0.0,
+      "mean_tp": 0.1,
+      "fwer": 0.0,
+      "fdr": 0.0,
+      "power": 0.01
+    }
+  },
+  "cumulative": {
+    "naive": {
+      "ever_selected": 0.53,
+      "mean_episodes": 0.8444444444444444
+    },
+    "bonferroni": {
+      "ever_selected": 0.0,
+      "mean_episodes": 0.0
+    },
+    "bh": {
+      "ever_selected": 0.01,
+      "mean_episodes": 0.011111111111111112
+    },
+    "maxt": {
+      "ever_selected": 0.0,
+      "mean_episodes": 0.0
+    }
+  },
+  "trade": {
+    "naive": {
+      "true_mean": 0.0017571391183700536,
+      "false_mean": 0.00026671704851238706,
+      "n_true": 193,
+      "n_false": 76
+    },
+    "bonferroni": {
+      "true_mean": 0.0032881106055240817,
+      "false_mean": 0.0,
+      "n_true": 11,
+      "n_false": 0
+    },
+    "bh": {
+      "true_mean": 0.0024692704722728645,
+      "false_mean": 0.00010286698376806672,
+      "n_true": 31,
+      "n_false": 1
+    },
+    "maxt": {
+      "true_mean": 0.004237915787850894,
+      "false_mean": 0.0,
+      "n_true": 2,
+      "n_false": 0
+    }
+  },
+  "p_values": {
+    "false_frac_below_005": 0.042222222222222223,
+    "true_frac_below_005": 0.965,
+    "n_false": 1800,
+    "n_true": 200
+  },
+  "maxt_threshold_mean": -6.10593017701604
+}
