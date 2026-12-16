@@ -1,0 +1,21 @@
+{
+  "ess_equal": 11.999999999999998,
+  "ess_minvar": 11.869325284454366,
+  "ess_tree": 11.332157628535112,
+  "minvar_w_max": 0.09490965741661322,
+  "mt_edge_prob_sum": 10.999999999999998,
+  "mt_log10_spanning_trees": -0.03341842620498394,
+  "mt_logdet_cofactor_spread": 1.1213252548714081e-14,
+  "mt_tree_edge_count": 11.0,
+  "oos_cum_tree_correct": -0.31888439579474986,
+  "oos_cum_tree_wrong": -0.34135001150957894,
+  "oos_vol_equal": 0.12396797690108577,
+  "oos_vol_minvar": 0.11926113485883859,
+  "oos_vol_tree_correct": 0.12541999621301272,
+  "oos_vol_tree_wrong": 0.12786021677817758,
+  "resistance_cross_sector": 2.4549273724418996,
+  "resistance_within_sector": 1.308901791513757,
+  "tree_over_minvar_correct": 1.0516418140869108,
+  "tree_over_minvar_wrong": 1.0721029690813957,
+  "tree_w_max": 0.15012439806895042
+}
