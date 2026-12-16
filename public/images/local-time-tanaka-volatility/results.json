@@ -1,0 +1,20 @@
+{
+  "lt_est_a0": 0.781015,
+  "lt_theory_a0": 0.7978845608028654,
+  "lt_est_a05": 0.40289166666666665,
+  "lt_theory_a05": 0.39559311480261217,
+  "lt_max_rel_err": 0.034998017810566356,
+  "tanaka_mean_residual": 0.5576790567113803,
+  "tanaka_mean_local_time": 0.5600599999999999,
+  "tanaka_mean_abs_gap": 0.09962443731967131,
+  "tanaka_corr": 0.966690311154833,
+  "lt_bias_eps001": 0.0013754391971346758,
+  "lt_bias_eps032": 0.14601065455286544,
+  "bl_max_abs_err_clean": 1.114118674538922e-06,
+  "bl_noise_std": 0.1837782596527031,
+  "dupire_sigma_loc": 0.20001628014296782,
+  "dupire_true_sigma": 0.2,
+  "dupire_abs_err": 1.628014296781166e-05,
+  "dupire_sigma_noise_0002": 0.20439451056993763,
+  "dupire_sigma_noise_0005": 0.21153670852195255
+}
