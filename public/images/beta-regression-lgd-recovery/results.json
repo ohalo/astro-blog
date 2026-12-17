@@ -1,0 +1,43 @@
+{
+  "n_train": 1800,
+  "n_test": 900,
+  "p0_empirical": 0.077222,
+  "p1_empirical": 0.027778,
+  "beta_coef": [
+    -0.695446,
+    0.898989,
+    -0.345438,
+    2.412004,
+    -0.610829
+  ],
+  "beta_coef_true": [
+    -0.7,
+    0.9,
+    -0.35
+  ],
+  "precision_slope_true": -0.55,
+  "precision_slope_fit": -0.610829,
+  "constant_precision_fit": 8.285875,
+  "precision_stress_fit": 3.288219,
+  "ll_constant": 0.505257,
+  "ll_varying": 0.556232,
+  "lr_stat": 164.242272,
+  "lr_pvalue": 1.3391717793027183e-37,
+  "ols_coef": [
+    0.333718,
+    0.180752,
+    -0.059855
+  ],
+  "ols_oob_predictions": 1,
+  "rmse_beta": 0.182785,
+  "rmse_ols": 0.184264,
+  "calib_max_err_beta": 0.040856,
+  "calib_max_err_ols": 0.076608,
+  "stress_macro": 2.0,
+  "stress_true_mean": 0.699261,
+  "stress_beta_mean": 0.699685,
+  "stress_ols_mean": 0.695221,
+  "stress_true_tail": 0.472018,
+  "stress_beta_tail": 0.481699,
+  "stress_ols_tail": 0.313594
+}
