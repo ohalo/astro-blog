@@ -1,0 +1,88 @@
+{
+  "exp1": {
+    "strikes": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2
+    ],
+    "lower": 1.2486768642736553e-16,
+    "upper": 0.032682586480728026,
+    "true_price": 0.017702997803105164,
+    "width": 0.0326825864807279,
+    "truth_inside": true,
+    "width_over_true": 1.8461611329463798
+  },
+  "exp2": {
+    "butterfly_width_calls": 0.0326825864807279,
+    "butterfly_width_with_m2": 0.03243519046373093,
+    "butterfly_narrowing_ratio": 1.007627395229068,
+    "variance_width_calls": 0.04669190716046828,
+    "variance_width_with_m2": 0.0,
+    "variance_narrowing_ratio": null
+  },
+  "exp3": {
+    "quote_counts": [
+      2,
+      3,
+      5,
+      13
+    ],
+    "widths": [
+      0.07424581275668188,
+      0.04934728941984655,
+      0.0326825864807279,
+      0.0
+    ],
+    "lowers": [
+      1.0568563081698893e-16,
+      1.193822550461776e-16,
+      1.2486768642736553e-16,
+      0.017702997803105615
+    ],
+    "uppers": [
+      0.07424581275668199,
+      0.04934728941984667,
+      0.032682586480728026,
+      0.017702997803105615
+    ],
+    "truth": 0.017702997803105164,
+    "all_contain_truth": true,
+    "width_first_over_last": null
+  },
+  "exp4": {
+    "support_points": [
+      0.05,
+      0.8,
+      1.05,
+      3.0
+    ],
+    "support_probs": [
+      0.01581239350947263,
+      0.22980004108716298,
+      0.7424581275668191,
+      0.011929437836545254
+    ],
+    "martingale_residual": 0.0,
+    "quote_residuals": [
+      2.7755575615628914e-17,
+      0.0
+    ],
+    "upper_from_weights": 0.07424581275668199,
+    "upper_from_lp": 0.07424581275668199
+  },
+  "exp5": {
+    "payoff": "call strike 1.15",
+    "true_price_sigma030": 0.06671190610098482,
+    "stale_lower": 0.024552326844120655,
+    "stale_upper": 0.03219654875993324,
+    "stale_contains": false,
+    "fresh_lower": 0.06249748836423685,
+    "fresh_upper": 0.06790787758388954,
+    "fresh_contains": true,
+    "crossed_quote_lp_status": 2,
+    "crossed_quote_infeasible": true,
+    "forward_shift_status": 0
+  }
+}
